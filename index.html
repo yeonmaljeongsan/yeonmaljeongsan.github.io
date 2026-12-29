@@ -162,11 +162,12 @@ label.l{font-size:13.5px;font-weight:700;color:var(--sub);display:block;margin:1
   <!-- ② 가계부 -->
   <section class="card" id="s2" hidden>
     <h2 class="ap-q">② 가계부 파일을 넣어 주세요</h2>
-    <p class="ap-sub"><b>뱅크샐러드 → 엑셀 내보내기</b>로 받은 zip 또는 xlsx 파일입니다. 올해 1월부터 받으시면 가장 정확합니다.</p>
-    <div class="ap-file" id="dropL"><b>가계부 파일 고르기</b><small>zip 또는 xlsx</small><input type="file" id="lFile" accept=".zip,.xlsx" hidden></div>
+    <p class="ap-sub">둘 중 <b>하나만</b> 넣어도 됩니다. 둘 다 넣으면 가계부양식 금액을 먼저 씁니다. 올해 1월부터 적힌 파일이면 가장 정확합니다.</p>
+    <div class="ap-file" id="dropF"><b>가계부양식 넣기</b><small>달마다 금액을 적은 가계부양식 엑셀(xlsx)</small><input type="file" id="lFile2" accept=".xlsx" hidden></div>
+    <div class="ap-file" id="dropL" style="margin-top:10px"><b>뱅크샐러드 파일 넣기</b><small>뱅크샐러드 → 엑셀 내보내기 zip 또는 xlsx</small><input type="file" id="lFile" accept=".zip,.xlsx" hidden></div>
     <ul class="flist" id="lList"></ul>
     <label class="l" for="lPw">압축 비밀번호</label>
-    <input class="input" id="lPw" type="password" autocomplete="off" placeholder="zip이면 입력 · xlsx면 비워 두세요">
+    <input class="input" id="lPw" type="password" autocomplete="off" placeholder="뱅크샐러드 zip이면 입력 · xlsx면 비워 두세요">
     <div class="hint">파일과 비밀번호는 이 화면에서 읽는 데만 쓰고 저장하지 않습니다.</div>
     <button class="btn" type="button" id="lGo" style="margin-top:8px" hidden>이 비밀번호로 다시 읽기</button>
     <details class="ap-info" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">간소화 PDF도 있으면 같이 넣기 (선택)</summary>
@@ -179,7 +180,7 @@ label.l{font-size:13.5px;font-weight:700;color:var(--sub);display:block;margin:1
         <button class="btn" type="button" id="pwGo" style="margin-top:8px">이 비밀번호로 다시 읽기</button>
       </div>
     </details>
-    <div class="ap-info">가계부 파일이 없으면 <button class="link" type="button" id="manual">직접 숫자로 적기</button>로 넘어가셔도 됩니다.</div>
+    <div class="ap-info">가계부가 없으면 <button class="link" type="button" id="manual">직접 숫자로 적기</button>로 넘어가셔도 됩니다.</div>
     <div class="err" id="e2"></div>
     <div class="ap-nav"><button class="btn" type="button" data-back="s1">이전</button><button class="btn primary" type="button" id="go3" disabled>다음</button></div>
   </section>
@@ -284,7 +285,7 @@ if (window.pdfjsLib) {
 $('#drop').onclick = () => $('#fFile').click();
 $('#fFile').onchange = async e => { for (const f of e.target.files) files.push({ file: f, status: 'wait' }); e.target.value = ''; await readAll(); };
 $('#pwGo').onclick = () => { files.forEach(f => { if (f.status === 'pw') f.status = 'wait'; }); readAll(); };
-$('#manual').onclick = () => { files = []; ledger = null; renderLedger(); renderFiles(); vals = Object.fromEntries(ITEMS.map(x => [x[0], 0])); flags = {}; readYear = null; fillSoc(); renderItems(true); show('s3'); };
+$('#manual').onclick = () => { files = []; bankL = null; formL = null; for (const k in lState) delete lState[k]; renderLedger(); renderFiles(); vals = Object.fromEntries(ITEMS.map(x => [x[0], 0])); flags = {}; readYear = null; fillSoc(); renderItems(true); show('s3'); };
 $('#go3').onclick = () => { mergeFiles(); renderItems(false); show('s3'); };
 
 function renderFiles() {
@@ -405,40 +406,59 @@ function renderItems(manual) {
   $('#items').querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => { const n = toNum(inp.value); inp.value = n ? n.toLocaleString('ko-KR') : ''; vals[inp.dataset.k] = n; }));
 }
 
-/* ── ② 가계부 읽기 (12-22 19:02 "원래 링크처럼 가계부로": 원본 재무현황 계산기와 같은 뱅크샐러드 내보내기 zip/xlsx, '가계부 내역' 시트)
-   열: 날짜·시간·타입·대분류·소분류·내용·금액·화폐·결제수단·메모. 올해(CONFIG.year) 거래만 쓴다.
-   결제수단에 '카드'가 있으면 카드 사용액(이름에 '체크'면 체크카드, 아니면 신용카드). 보험·세금·이자·월세·관리비·해외 결제는 카드 공제에서 뺀다.
-   1년이 다 안 차면 카드 사용액만 달 수로 나눠 1년 치로 늘리고, 나머지는 있는 그대로 쓴다(주황 칸으로 알림). */
-let ledger = null;
-$('#dropL').onclick = () => $('#lFile').click();
-$('#lFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) readLedger(f); };
-$('#lGo').onclick = () => { if (ledger && ledger.file) readLedger(ledger.file); else if (lastLedgerFile) readLedger(lastLedgerFile); };
-$('#drop').onclick = e => { if (e.target.id !== 'fFile') $('#fFile').click(); };
+/* ── ② 가계부 읽기 ──
+   원본 빠른접수판처럼 두 종류를 받는다(12-29 "가계부 첨부했는데 못읽는다고 뜸"):
+   ① 뱅크샐러드 내보내기 zip/xlsx('가계부 내역' 시트) ② 가계부양식 xlsx('손익계산서' 시트, 달별 금액표).
+   어느 칸에 넣어도 파일 안 시트를 보고 종류를 가린다. 둘 다 넣으면 가계부양식 금액을 먼저 쓰고, 양식에 없는 항목만 뱅크샐러드로 채운다(원본 QUICK_MERGE 규칙).
+   뱅크샐러드: 결제수단에 '카드'가 있으면 카드 사용액(이름에 '체크'면 체크카드). 보험·세금·이자·월세·관리비·해외 결제는 카드 공제에서 뺀다.
+   가계부양식: 결제수단이 없어 생활비·식비·통신·교통 같은 소비는 신용카드로 보고(주황 칸으로 알림), 보장성 보험·병원비·기부·월세·개인연금·퇴직연금·청약은 해당 공제 칸으로.
+   1년이 다 안 차면 카드 사용액만 달 수로 나눠 1년 치로 늘린다. */
+let ledger = null, bankL = null, formL = null;
+const lState = {};   // kind → {name, state, msg}
 let lastLedgerFile = null;
-function renderLedger(state, name) {
-  $('#lList').innerHTML = state ? `<li class="${state === 'ok' ? '' : 'bad'}"><span>${E(name)}</span><em>${{ wait: '읽는 중…', ok: '읽음', pw: '비밀번호 확인', bad: '못 읽음' }[state]}</em></li>` : '';
-  $('#lGo').hidden = state !== 'pw';
+$('#dropL').onclick = () => $('#lFile').click();
+$('#dropF').onclick = () => $('#lFile2').click();
+$('#lFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) readLedger(f); };
+$('#lFile2').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) readLedger(f); };
+$('#lGo').onclick = () => { if (lastLedgerFile) readLedger(lastLedgerFile); };
+$('#drop').onclick = e => { if (e.target.id !== 'fFile') $('#fFile').click(); };
+const KIND = { bank: '뱅크샐러드', form: '가계부양식', unknown: '파일' };
+function renderLedger() {
+  $('#lList').innerHTML = Object.entries(lState).map(([k, x]) => `<li class="${x.state === 'ok' ? '' : 'bad'}"><span>${E(KIND[k] || '')} · ${E(x.name)}</span><em>${{ wait: '읽는 중…', ok: '읽음', pw: '비밀번호 확인', bad: '못 읽음' }[x.state]}</em></li>`).join('');
+  $('#lGo').hidden = !Object.values(lState).some(x => x.state === 'pw');
+  ledger = combineLedgers(bankL, formL);
   $('#go3').disabled = !(ledger || files.some(f => f.status === 'ok'));
 }
+function ledgerMsg() {
+  const out = [];
+  if (bankL) out.push(`뱅크샐러드 ${bankL.span} 거래 ${bankL.count.toLocaleString('ko-KR')}건`);
+  if (formL) out.push(`가계부양식 ${formL.span} 금액 ${formL.count.toLocaleString('ko-KR')}칸`);
+  return out.length ? out.join(', ') + '을 읽었습니다. 다음을 눌러 주세요.' : '';
+}
 async function readLedger(file) {
-  lastLedgerFile = file; ledger = null; $('#e2').textContent = ''; renderLedger('wait', file.name);
+  lastLedgerFile = file; delete lState.unknown; $('#e2').textContent = '';
+  lState.unknown = { name: file.name, state: 'wait' }; renderLedger();
+  let kind = 'unknown';
   try {
-    const rows = await ledgerRows(file, $('#lPw').value);
-    ledger = summarizeLedger(rows); ledger.file = file;
-    renderLedger('ok', file.name);
-    $('#e2').style.color = 'var(--blue)';
-    $('#e2').textContent = `${ledger.span} 거래 ${ledger.count.toLocaleString('ko-KR')}건을 읽었습니다. 다음을 눌러 주세요.`;
+    const wb = await ledgerBook(file, $('#lPw').value);
+    kind = wb.kind; delete lState.unknown;
+    if (kind === 'bank') { bankL = null; bankL = summarizeLedger(wb.rows); bankL.file = file; }
+    else { formL = null; formL = summarizeForm(wb.rows); formL.file = file; }
+    lState[kind] = { name: file.name, state: 'ok' }; renderLedger();
+    $('#e2').style.color = 'var(--blue)'; $('#e2').textContent = ledgerMsg();
   } catch (err) {
     const pw = /password|비밀번호|Invalid pass|Encrypted/i.test(String(err && err.message));
-    renderLedger(pw ? 'pw' : 'bad', file.name); $('#e2').style.color = '';
+    if (kind === 'bank') bankL = null; if (kind === 'form') formL = null;
+    delete lState.unknown; lState[kind] = { name: file.name, state: pw ? 'pw' : 'bad' }; renderLedger(); $('#e2').style.color = '';
     $('#e2').textContent = pw ? (!$('#lPw').value ? '압축 비밀번호를 넣고 "다시 읽기"를 눌러 주세요.' : '압축 비밀번호가 맞지 않습니다.') : (err && err.message || '파일을 읽지 못했습니다.');
   }
 }
-async function ledgerRows(file, password) {
+async function ledgerBook(file, password) {
   if (!window.zip) throw Error('파일 읽는 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
   if (file.size > 20 * 1024 * 1024) throw Error('파일은 20MB 이하로 골라 주세요.');
   if (/\.xls$/i.test(file.name)) throw Error('옛 엑셀 형식(.xls)은 읽지 못합니다. 엑셀에서 "다른 이름으로 저장 → Excel 통합 문서(.xlsx)"로 저장한 뒤 다시 골라 주세요.');
-  if (!/\.(zip|xlsx)$/i.test(file.name)) throw Error('뱅크샐러드에서 내보낸 zip 또는 xlsx 파일을 골라 주세요. (고른 파일: ' + file.name + ')');
+  if (/\.csv$/i.test(file.name)) throw Error('CSV 파일은 읽지 못합니다. 뱅크샐러드 내보내기 zip·xlsx나 가계부양식 xlsx를 골라 주세요.');
+  if (!/\.(zip|xlsx)$/i.test(file.name)) throw Error('뱅크샐러드 내보내기(zip·xlsx)나 가계부양식(xlsx) 파일을 골라 주세요. (고른 파일: ' + file.name + ')');
   const open = async (blob, pw) => { const r = new zip.ZipReader(new zip.BlobReader(blob), { useWebWorkers: false, password: pw || undefined }); return { r, list: await r.getEntries() }; };
   let wb = file;
   if (/\.zip$/i.test(file.name)) {
@@ -446,47 +466,59 @@ async function ledgerRows(file, password) {
     try { const x = o.list.filter(e => !e.directory && /\.xlsx$/i.test(e.filename)); if (x.length !== 1) throw Error('zip 안에 xlsx 파일이 한 개 있어야 합니다.'); wb = await x[0].getData(new zip.BlobWriter(), { password: password || undefined, useWebWorkers: false }); }
     finally { await o.r.close(); }
   }
-  const o = await open(wb); const map = new Map(o.list.map(e => [e.filename, e]));
+  let o; try { o = await open(wb); } catch (e) { throw Error('엑셀 파일을 열지 못했습니다. 비밀번호가 걸린 엑셀이면 비밀번호를 풀고 저장한 뒤 다시 골라 주세요.'); }
+  const map = new Map(o.list.map(e => [e.filename, e]));
   try {
-    const xmlOf = async n => { const e = map.get(n); if (!e) throw Error('엑셀 구조를 읽지 못했습니다. 뱅크샐러드 내보내기 파일인지 확인해 주세요.'); const d = new DOMParser().parseFromString(await e.getData(new zip.TextWriter(), { useWebWorkers: false }), 'application/xml'); return d; };
+    const xmlOf = async n => { const e = map.get(n); if (!e) throw Error('엑셀 구조를 읽지 못했습니다. 비밀번호가 걸린 엑셀이면 비밀번호를 풀고 저장해 주세요.'); return new DOMParser().parseFromString(await e.getData(new zip.TextWriter(), { useWebWorkers: false }), 'application/xml'); };
     const tags = (el, n) => [...el.getElementsByTagNameNS('*', n)];
     const shared = map.has('xl/sharedStrings.xml') ? tags(await xmlOf('xl/sharedStrings.xml'), 'si').map(si => tags(si, 't').map(t => t.textContent).join('')) : [];
     const book = await xmlOf('xl/workbook.xml'), rels = await xmlOf('xl/_rels/workbook.xml.rels');
-    const sheet = tags(book, 'sheet').find(x => x.getAttribute('name') === '가계부 내역');
-    if (!sheet) throw Error("'가계부 내역' 시트가 없습니다. 뱅크샐러드 → 엑셀 내보내기 파일인지 확인해 주세요.");
+    const sheets = tags(book, 'sheet');
+    let kind = 'bank', sheet = sheets.find(x => x.getAttribute('name') === '가계부 내역');
+    if (!sheet) { sheet = sheets.find(x => /손익/.test(x.getAttribute('name') || '')); kind = 'form'; }
+    if (!sheet) throw Error(`이 파일에는 '가계부 내역'(뱅크샐러드)이나 '손익계산서'(가계부양식) 시트가 없습니다. 있는 시트: ${sheets.map(x => x.getAttribute('name')).join(', ') || '없음'}`);
     const rid = sheet.getAttribute('r:id') || sheet.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
     const tgt = tags(rels, 'Relationship').find(r => r.getAttribute('Id') === rid).getAttribute('Target');
-    const doc = await xmlOf(tgt.startsWith('/') ? tgt.slice(1) : 'xl/' + tgt.replace(/^\.\//, ''));
+    const doc = await xmlOf(tgt.startsWith('/') ? tgt.slice(1) : 'xl/' + tgt.replace(/^\.\//, '').replace(/^xl\//, ''));
     const rows = [];
     for (const r of tags(doc, 'row')) {
       const arr = [];
       for (const c of tags(r, 'c')) {
         let col = 0; for (const ch of (c.getAttribute('r') || 'A1').match(/[A-Z]+/)[0]) col = col * 26 + ch.charCodeAt(0) - 64;
         const v = tags(c, 'v')[0]?.textContent, t = c.getAttribute('t');
-        arr[col - 1] = t === 's' ? shared[+v] : t === 'inlineStr' ? tags(c, 't').map(x => x.textContent).join('') : v === undefined ? null : t === 'str' ? v : (Number.isFinite(+v) ? +v : v);
+        arr[col - 1] = t === 's' ? shared[+v] : t === 'inlineStr' ? tags(c, 't').map(x => x.textContent).join('') : v === undefined ? null : t === 'str' || t === 'e' ? v : (Number.isFinite(+v) ? +v : v);
       }
       rows[+r.getAttribute('r') - 1] = arr;
     }
-    return rows;
+    return { kind, rows };
   } finally { await o.r.close(); }
 }
 const xDate = v => typeof v === 'number' ? new Date(Date.UTC(1899, 11, 30) + Math.floor(v) * 864e5).toISOString().slice(0, 10) : String(v ?? '').trim().slice(0, 10).replace(/[./]/g, '-');
+const CARD_K = ['credit', 'debit', 'culture', 'market', 'transit'];
+function finish(s, m) {   // 카드 칸만 1년 치로 늘린 값(fv)과 기간 문구
+  s.scale = m && m < 12 ? 12 / m : 1; s.mCount = m;
+  s.fv = Object.fromEntries(Object.entries(s.v).map(([k, x]) => [k, CARD_K.includes(k) ? x * s.scale : x]));
+  s.cardNote = s.scale > 1 ? ` ${m}개월 치를 1년으로 늘린 값입니다.` : '';
+  return s;
+}
 function summarizeLedger(rows) {
   const want = ['날짜', '시간', '타입', '대분류', '소분류', '내용', '금액', '화폐', '결제수단', '메모'];
-  const hi = rows.findIndex(r => r && want.every((w, i) => String(r[i] ?? '').trim() === w));
+  // 원본처럼 표가 A열이 아닌 곳에서 시작해도 읽는다(머리줄 위치를 찾아 그 열부터)
+  let hi = -1, off = 0;
+  for (let i = 0; i < rows.length && hi < 0; i++) { const r = rows[i] || []; const j = r.findIndex(x => String(x ?? '').trim() === '날짜'); if (j >= 0 && want.every((w, k) => String(r[j + k] ?? '').trim() === w)) { hi = i; off = j; } }
   if (hi < 0) throw Error('가계부 내역의 열(날짜·타입·대분류·금액·결제수단…)이 뱅크샐러드 형식과 다릅니다.');
   const Y = String(CONFIG.year), z = Object.fromEntries(ITEMS.map(x => [x[0], 0]));
-  const s = { v: z, card: 0, cardN: 0, count: 0, other: 0, months: new Set(), min: '', max: '', cashAcc: 0, top: {} };
+  const s = { kind: 'bank', v: z, card: 0, cardN: 0, count: 0, other: 0, months: new Set(), min: '', max: '', cashAcc: 0, top: {} };
   const add = (k, a, why) => { s.v[k] += a; (s.top[k] = s.top[k] || []).push([a, why]); };
   for (let i = hi + 1; i < rows.length; i++) {
-    const r = rows[i]; if (!r || !r.some(x => x !== null && x !== undefined && x !== '')) continue;
+    const r = (rows[i] || []).slice(off); if (!r.some(x => x !== null && x !== undefined && x !== '')) continue;
     const d = xDate(r[0]); if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
     if (d.slice(0, 4) !== Y) { s.other++; continue; }
     const type = String(r[2] ?? ''), cat = String(r[3] ?? ''), sub = String(r[4] ?? ''), desc = String(r[5] ?? ''), pay = String(r[8] ?? ''), cur = String(r[7] ?? 'KRW');
     let amt = Math.abs(toNum(r[6])); if (!amt) continue;
+    if (type !== '이체' && /꺼내기|채우기/.test(desc)) continue;   // 원본: 뱅샐 '꺼내기·채우기'는 내 돈 이동
     s.count++; s.months.add(d.slice(0, 7)); if (!s.min || d < s.min) s.min = d; if (!s.max || d > s.max) s.max = d;
     const txt = cat + ' ' + sub + ' ' + desc, why = `${d.slice(5)} ${desc || sub}`;
-    // 연금저축·IRP·청약은 이체로 잡히는 경우가 많아 타입과 관계없이 본다
     if (type !== '수입') {
       if (/IRP|퇴직연금/i.test(txt)) { add('irp', amt, why); continue; }
       if (/연금저축/.test(txt)) { add('psav', amt, why); continue; }
@@ -498,7 +530,6 @@ function summarizeLedger(rows) {
     if (/보험/.test(sub + desc) && !/보험료\s*환급/.test(desc)) { add('ins', amt, why); continue; }
     if (/^의료/.test(cat) && !/운동|헬스|피트니스|요가|필라테스|영양제|건강식품|미용|화장품/.test(sub + desc)) add('med', amt, why);
     else if (/^교육/.test(cat) && /학비|등록금|교복|유치원|어린이집|급식|방과후|대학/.test(sub + desc)) add('edu', amt, why);
-    // 카드 사용액
     const isCard = /카드/.test(pay) && !/^(금융)/.test(cat) && !/세금|공과금|국세|지방세|이자|관리비|상품권|해외/.test(sub + desc) && /KRW|원|^$/.test(cur);
     if (!isCard) { if (pay && !/카드/.test(pay) && !/^금융/.test(cat)) s.cashAcc += amt; continue; }
     s.card += amt; s.cardN++;
@@ -508,34 +539,138 @@ function summarizeLedger(rows) {
     else if (/도서|서적|책방|교보|영풍|예스24|알라딘|공연|전시|박물관|미술관|영화|CGV|메가박스|롯데시네마|헬스|피트니스|수영|체육/.test(sub + desc)) s.v.culture += amt;
     else s.v[debit ? 'debit' : 'credit'] += amt;
   }
-  if (!s.count) throw Error(`${CONFIG.year}년 거래가 없습니다. 뱅크샐러드에서 ${CONFIG.year}년 1월 1일부터 내보내 주세요.`);
+  if (!s.count) throw Error(`뱅크샐러드 파일에 ${CONFIG.year}년 거래가 없습니다. ${CONFIG.year}년 1월 1일부터 내보내 주세요.`);
   const m = s.months.size; s.span = `${s.min.slice(5).replace('-', '/')}~${s.max.slice(5).replace('-', '/')} (${m}개월)`;
-  s.scale = m < 12 ? 12 / m : 1;
-  return s;
+  return finish(s, m);
+}
+
+/* ── 가계부양식(손익계산서) ──
+   두 모양을 다 읽는다. (가) 금융쌤 팀 양식: B열 '소득 / 지출 / 저축 및 투자' 줄에 달 머리(2026-01-01…), 아래로 항목 줄.
+   (나) 머니부트캠프 양식(원본 사이트): '구분 | 상세 | 달…' 머리 한 줄, 구분 열에 근로소득·고정비·저축.
+   달 머리 = 한 줄에 날짜가 한 달씩 이어진 칸 2개 이상. 맨 끝 '평균' 칸처럼 날짜가 없는 칸은 안 본다. '오늘 날짜'보다 뒤의 달은 뺀다. */
+const QF_EXAMPLE_PL = { '월급(본인)': 5000000, '금융소득(이자,배당)': 200000, '통신비 & OTT': 150000, '교통비 & 유류비': 50000, '월세 및 관리비': 400000, '자기계발(운동,공부)': 100000, '보험(실비)': 840000, '적금': 700000, '주식&ETF': 500000, '개인연금1': 300000, '주택청약': 200000 };
+const qfNorm = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+function qfMonth(v) {
+  if (typeof v === 'number') return v > 30000 && v < 60000 ? xDate(v).slice(0, 7) : '';
+  const m = String(v ?? '').trim().match(/^(\d{4})\s*[-./년]\s*(\d{1,2})/); return m && +m[2] >= 1 && +m[2] <= 12 ? `${m[1]}-${m[2].padStart(2, '0')}` : '';
+}
+const nextMonth = m => { let [y, mo] = m.split('-').map(Number); mo++; if (mo > 12) { mo = 1; y++; } return `${y}-${String(mo).padStart(2, '0')}`; };
+function qfSection(s) { s = qfNorm(s); if (/결산/.test(s)) return 'skip'; if (/소득|수입/.test(s)) return 'income'; if (/지출|고정비|변동비|소비/.test(s)) return 'expense'; if (/저축|투자/.test(s)) return 'saving'; return ''; }
+function formKey(section, label) {   // → [공제 칸, 카드 칸]
+  const l = qfNorm(label);
+  if (section === 'saving') {
+    if (/퇴직연금|IRP/i.test(l)) return ['irp', ''];
+    if (/연금/.test(l) && !/보험/.test(l)) return ['psav', ''];
+    if (/청약/.test(l)) return ['sub', ''];
+    return ['', ''];
+  }
+  if (section !== 'expense') return ['', ''];
+  if (/고향사랑/.test(l)) return ['home', ''];
+  if (/기부|십일조|헌금|후원/.test(l)) return ['don', ''];
+  if (/월세/.test(l)) return ['rent', ''];
+  if (/보험|실비/.test(l)) return ['ins', ''];
+  if (/병원|의료|약국|치료/.test(l)) return ['med', 'credit'];
+  if (/학비|등록금|유치원|어린이집|교복/.test(l)) return ['edu', ''];
+  if (/생활비/.test(l)) return ['', 'credit'];   // '생활비(용돈)'은 소비 — 부모님 용돈과 구분(원본 규칙)
+  if (/관리비|공과금|세금|대출|원리금|할부|이자|전세|경조사|축의|부의|용돈|부모님|이체|적금|저축/.test(l)) return ['', ''];
+  if (/대중교통|버스|지하철|기차|KTX|SRT/i.test(l)) return ['', 'transit'];
+  if (/전통시장/.test(l)) return ['', 'market'];
+  if (/도서|책|공연|영화|박물관|미술관/.test(l)) return ['', 'culture'];
+  return ['', 'credit'];
+}
+function summarizeForm(rows) {
+  // '오늘 날짜' 칸 오른쪽 날짜
+  let asOf = '';
+  rows.forEach(r => (r || []).forEach((v, j) => { if (!asOf && qfNorm(v) === '오늘 날짜') { for (let k = j + 1; k < r.length; k++) { const m = qfMonth(r[k]); if (m) { asOf = m; break; } } } }));
+  // 달 머리줄 찾기
+  const heads = [];
+  rows.forEach((r, i) => {
+    if (!r) return; const cols = [];
+    r.forEach((v, j) => { const m = qfMonth(v); if (m) cols.push({ j, m }); });
+    // 한 달씩 이어진 가장 긴 줄기만
+    let best = [], cur = [];
+    for (const c of cols) { if (cur.length && c.m === nextMonth(cur.at(-1).m) && c.j === cur.at(-1).j + 1) cur.push(c); else cur = [c]; if (cur.length > best.length) best = cur.slice(); }
+    if (best.length < 2) return;
+    const first = best[0].j; let secCol = -1, labelCol = -1, label = '';
+    const gi = r.findIndex((v, j) => j < first && qfNorm(v) === '구분');
+    if (gi >= 0 && qfNorm(r[gi + 1]) === '상세') { secCol = gi; labelCol = gi + 1; }
+    else { for (let j = first - 1; j >= 0; j--) if (typeof r[j] === 'string' && r[j].trim()) { labelCol = j; label = r[j]; break; } if (labelCol < 0) labelCol = Math.max(0, first - 1); }
+    heads.push({ i, cols: best, secCol, labelCol, section: secCol >= 0 ? '' : qfSection(label) });
+  });
+  if (!heads.length) throw Error("가계부양식 '손익계산서'에서 달(2026-01, 2026-02…)이 적힌 머리줄을 찾지 못했습니다.");
+  let entries = [];
+  heads.forEach((h, k) => {
+    if (h.section === 'skip') return;
+    const end = k + 1 < heads.length ? heads[k + 1].i : rows.length; let section = h.section;
+    for (let i = h.i + 1; i < end; i++) {
+      const r = rows[i] || [];
+      if (h.secCol >= 0) { const a = qfNorm(r[h.secCol]); if (a === '합계') break; if (a && !/sub ?total/i.test(a)) section = qfSection(a) === 'skip' ? '' : qfSection(a); }
+      const label = qfNorm(r[h.labelCol]); if (!label || !section || /합계|sub ?total|결산/i.test(label)) continue;
+      for (const c of h.cols) { const v = toNum(r[c.j]); if (v > 0) entries.push({ month: c.m, section, label, amount: Math.round(v), col: c.j }); }
+    }
+  });
+  // 원본: 머니부트캠프 양식 예시 숫자가 그대로인 달 칸은 뺀다
+  const exCols = [...new Set(entries.map(e => e.col))].filter(j => Object.entries(QF_EXAMPLE_PL).filter(([l, v]) => entries.some(e => e.col === j && e.label === l && e.amount === v)).length >= 8);
+  const hadEntries = entries.length; entries = entries.filter(e => !exCols.includes(e.col));
+  if (hadEntries && !entries.length) throw Error('가계부양식이 예시 숫자 그대로입니다. 직접 채운 양식을 넣어 주세요.');
+  if (!entries.length) throw Error('가계부양식에 적힌 금액이 없습니다. 달마다 금액을 적은 뒤 저장해서 다시 넣어 주세요.');
+  const Y = String(CONFIG.year);
+  const kept = entries.filter(e => e.month.startsWith(Y) && (!asOf || e.month <= asOf));
+  if (!kept.length) throw Error(`가계부양식에 ${CONFIG.year}년 금액이 없습니다. (적힌 달: ${[...new Set(entries.map(e => e.month))].sort().join(', ')})`);
+  const z = Object.fromEntries(ITEMS.map(x => [x[0], 0]));
+  const s = { kind: 'form', v: z, count: kept.length, months: new Set(), top: {}, labels: {} };
+  const add = (k, e) => { s.v[k] += e.amount; (s.top[k] = s.top[k] || []).push([e.amount, `${e.month.slice(5)}월 ${e.label}`]); (s.labels[k] = s.labels[k] || new Set()).add(e.label); };
+  const spendMonths = new Set();
+  for (const e of kept) {
+    s.months.add(e.month); if (e.section === 'expense') spendMonths.add(e.month);
+    const [k, card] = formKey(e.section, e.label);
+    if (k) add(k, e); if (card) add(card, e);
+  }
+  const ms = [...(spendMonths.size ? spendMonths : s.months)].sort(), m = ms.length;
+  s.span = `${+ms[0].slice(5)}월~${+ms.at(-1).slice(5)}월 (${m}개월)`;
+  return finish(s, m);
+}
+function combineLedgers(b, f) {
+  if (!b && !f) return null;
+  const v = {}, from = {};
+  const fCard = f && CARD_K.some(k => f.fv[k] > 0), bCard = b && CARD_K.some(k => b.fv[k] > 0);
+  for (const [k] of ITEMS) {
+    let src = null;
+    if (CARD_K.includes(k)) src = fCard ? f : bCard ? b : null;
+    else src = f && f.fv[k] > 0 ? f : b && b.fv[k] > 0 ? b : null;
+    v[k] = src ? src.fv[k] : 0; from[k] = src ? src.kind : '';
+  }
+  const span = [b && `뱅크샐러드 ${b.span}`, f && `가계부양식 ${f.span}`].filter(Boolean).join(' · ');
+  return { v, from, span, bank: b, form: f, cardFrom: fCard ? 'form' : bCard ? 'bank' : '', cashAcc: b ? b.cashAcc : 0, file: (f || b).file };
 }
 function applyLedger() {
   const L = ledger, keep = k => vals[k] > 0 && files.some(f => f.status === 'ok'); // PDF에 금액이 있으면 PDF 우선
-  const cardK = ['credit', 'debit', 'culture', 'market', 'transit'];
-  const pdfCard = cardK.some(keep);
+  const pdfCard = CARD_K.some(keep);
   for (const [k] of ITEMS) {
     if (k === 'soc' || keep(k)) continue;
-    if (cardK.includes(k) && pdfCard) continue;
-    const v = L.v[k] * (cardK.includes(k) ? L.scale : 1);
-    if (v) vals[k] = Math.round(v);
+    if (CARD_K.includes(k) && pdfCard) continue;
+    if (L.v[k]) vals[k] = Math.round(L.v[k]);
   }
-  const scaleNote = L.scale > 1 ? ` ${L.months.size}개월 치를 1년으로 늘린 값입니다.` : '';
-  if (!pdfCard) {
-    if (vals.credit) flags.credit = (flags.credit ? flags.credit + ' ' : '') + `가계부의 카드 결제(체크 아닌 카드)입니다.${scaleNote}`;
-    if (vals.debit) flags.debit = `카드 이름에 '체크'가 있는 결제입니다. 현금영수증 받은 계좌이체는 더해 주세요.${scaleNote}`;
+  const F = L.form, part = F && F.mCount < 12 ? ` 양식에 ${F.mCount}개월만 적혀 있어 ${F.mCount}개월 치입니다. 1년 치로 고쳐 주세요.` : '';
+  const lab = k => F && F.labels[k] ? [...F.labels[k]].map(x => `"${x}"`).join(', ') : '';
+  if (!pdfCard && L.cardFrom === 'form') {
+    flags.credit = (flags.credit ? flags.credit + ' ' : '') + `가계부양식에는 결제수단이 없어 생활비·식비·통신비·교통비 같은 소비를 모두 신용카드로 넣었습니다. 체크카드·현금영수증으로 쓴 몫은 아래 칸으로 옮기면 공제가 커집니다. 현금으로 쓰고 영수증을 안 받은 돈과 관리비·세금은 빼 주세요.${F.cardNote}`;
+    flags.transit = '교통비 중 버스·지하철·기차 몫이 있으면 대중교통 칸으로 옮겨 주세요(공제율 40%). 기름값은 신용카드 칸에 둡니다.';
+  } else if (!pdfCard && L.cardFrom === 'bank') {
+    const B = L.bank;
+    if (vals.credit) flags.credit = (flags.credit ? flags.credit + ' ' : '') + `가계부의 카드 결제(체크 아닌 카드)입니다.${B.cardNote}`;
+    if (vals.debit) flags.debit = `카드 이름에 '체크'가 있는 결제입니다. 현금영수증 받은 계좌이체는 더해 주세요.${B.cardNote}`;
     else if (L.cashAcc) flags.debit = `체크카드로 읽힌 결제가 없습니다. 계좌에서 나간 돈 ${man(L.cashAcc)} 중 현금영수증 받은 것이 있으면 적어 주세요.`;
-    if (vals.transit) flags.transit = `가계부 '교통' 중 버스·지하철·기차입니다.${scaleNote}`;
+    if (vals.transit) flags.transit = `가계부 '교통' 중 버스·지하철·기차입니다.${B.cardNote}`;
   }
-  if (L.v.med && !keep('med')) flags.med = '가계부의 병원·약국 결제입니다. 실손보험으로 돌려받은 돈은 빼 주세요. 미용·성형은 공제 안 됩니다.';
-  if (L.v.ins && !keep('ins')) flags.ins = '가계부에 "보험"으로 잡힌 돈입니다. 저축성 보험이 섞였으면 빼 주세요.';
-  if (L.v.edu) flags.edu = '학비·유치원·교복입니다. 초중고 학원비는 공제 안 됩니다(취학 전 아이 학원은 됩니다).';
-  if (L.v.psav || L.v.irp) flags.psav = '가계부 이체 내역에서 찾은 연금저축·IRP 납입액입니다. 증권사 앱 금액과 맞춰 주세요.';
-  if (L.v.rent && !flags.rent) flags.rent = '무주택 세대주·총급여 8천만 원 이하일 때만 공제됩니다.';
-  if (L.v.sub && !flags.sub) flags.sub = '무주택 세대주·총급여 7천만 원 이하일 때만 공제됩니다.';
+  const fp = k => L.from[k] === 'form' ? part : '';
+  if (L.v.med && !keep('med')) flags.med = (L.from.med === 'form' ? `가계부양식 ${lab('med')} 금액입니다. ` : '가계부의 병원·약국 결제입니다. ') + '실손보험으로 돌려받은 돈은 빼 주세요. 미용·성형은 공제 안 됩니다.' + fp('med');
+  if (L.v.ins && !keep('ins')) flags.ins = (L.from.ins === 'form' ? `가계부양식 ${lab('ins')} 금액입니다. ` : '가계부에 "보험"으로 잡힌 돈입니다. ') + '저축성 보험이 섞였으면 빼 주세요.' + fp('ins');
+  if (L.v.edu) flags.edu = '학비·유치원·교복입니다. 초중고 학원비는 공제 안 됩니다(취학 전 아이 학원은 됩니다).' + fp('edu');
+  if (L.v.don && !keep('don') && L.from.don === 'form') flags.don = `가계부양식 ${lab('don')} 금액입니다. 기부금 영수증이 있는 곳만 공제됩니다.` + part;
+  if (L.v.psav || L.v.irp) flags.psav = (L.from.psav === 'form' || L.from.irp === 'form' ? `가계부양식 ${lab('psav') || lab('irp')} 금액입니다. 세액공제 되는 연금저축·IRP만 남겨 주세요(연금보험은 안 됩니다).` : '가계부 이체 내역에서 찾은 연금저축·IRP 납입액입니다.') + ' 증권사 앱 금액과 맞춰 주세요.' + (fp('psav') || fp('irp'));
+  if (L.v.rent && !keep('rent')) flags.rent = (L.from.rent === 'form' && /관리비/.test(lab('rent')) ? `가계부양식 ${lab('rent')} 금액입니다. 관리비는 공제가 안 되니 월세만 남겨 주세요. ` : '') + '무주택 세대주·총급여 8천만 원 이하일 때만 공제됩니다.' + fp('rent');
+  if (L.v.sub && !flags.sub) flags.sub = '무주택 세대주·총급여 7천만 원 이하일 때만 공제됩니다.' + fp('sub');
   if (!L.v.ins && !keep('ins')) flags.ins = '가계부에 보험료가 안 보입니다. 자동이체로 나가는 보장성 보험이 있으면 1년 치를 적어 주세요.';
 }
 
