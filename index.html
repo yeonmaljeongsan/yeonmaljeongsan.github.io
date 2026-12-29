@@ -1,8 +1,8 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#1F56C9">
 <title>13월의 월급 미리보기</title>
-<meta name="description" content="가계부 파일만 넣으면 공제 성적표·놓친 공제·내년 처방이 한 장 PDF로 나옵니다.">
+<meta name="description" content="가계부 파일만 넣으면 세금 영수증·공제 신호등·월급 리모델링·연금 시뮬레이터까지 연말정산 진단 보고서가 PDF로 나옵니다.">
 <meta property="og:title" content="13월의 월급 미리보기">
-<meta property="og:description" content="가계부 파일만 넣으면 한 장 보고서가 PDF로 나옵니다.">
+<meta property="og:description" content="가계부 파일만 넣으면 연말정산 진단 보고서가 PDF로 나옵니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%231F56C9'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -69,40 +69,106 @@ label.l{font-size:13.5px;font-weight:700;color:var(--sub);display:block;margin:1
 @media(max-width:700px){.i-band{padding:28px 16px 24px}.i-band h1{font-size:1.45rem}.i-band .sub{font-size:.82rem}.i-pad{padding:20px 15px 24px}.feats{grid-template-columns:1fr;gap:8px}.feat{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px}.feat .ico{margin-bottom:0}.feat .d br{display:none}.i-meta{gap:14px;font-size:.8rem}}
 @media(max-width:420px){main.wrap{padding:14px 12px 44px}.ap-q{font-size:19px}.it{grid-template-columns:1fr 120px}}
 
-/* ── 보고서(한 장 PDF로 나가는 부분) ── */
-#reportWrap{max-width:820px}
+/* ── 보고서(쪽마다 PDF 한 장, 재무현황보고서 틀 벤치마킹판 12-29) ── */
 .rp-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.rp-actions .btn{flex:1;min-width:150px}
 .rp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:6px;box-shadow:0 2px 14px rgba(20,30,50,.08)}
-#rp{width:794px;background:#fff;color:var(--ink);padding:28px 38px 20px;font-size:12.5px;line-height:1.5}
-#rp .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--blue);padding-bottom:12px}
-#rp .top .k{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:2px}
-#rp .top h2{margin:2px 0 0;font-size:25px;font-weight:900;letter-spacing:-.03em}
-#rp .top .who{text-align:right;font-size:12px;color:var(--sub)}#rp .top .who b{display:block;font-size:17px;color:var(--ink)}
-#rp .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin:12px 0 2px}
-#rp .big{background:var(--blue);color:#fff;border-radius:14px;padding:16px 18px}
-#rp .big small{display:block;font-size:12px;opacity:.9;font-weight:700}
-#rp .big b{display:block;font-size:31px;font-weight:900;letter-spacing:-.03em;line-height:1.2;margin:4px 0}
-#rp .big span{font-size:12px;opacity:.92}
-#rp .big.pay{background:#B3471B}
-#rp .mini{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}
-#rp .mini .ln{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--line);font-size:12.5px}#rp .mini .ln:last-child{border-bottom:none}
-#rp .mini .ln b{white-space:nowrap}
-#rp h3{font-size:14px;font-weight:900;margin:12px 0 6px;display:flex;align-items:center;gap:7px}
-#rp h3 i{font-style:normal;display:inline-flex;width:20px;height:20px;border-radius:6px;background:var(--blue);color:#fff;font-size:11.5px;align-items:center;justify-content:center}
-#rp table{width:100%;border-collapse:collapse;font-size:12.3px}
-#rp th{background:#F3F6FB;color:var(--sub);font-weight:800;text-align:left;padding:4px 8px;border-bottom:1.5px solid var(--line)}
-#rp td{padding:3.5px 8px;border-bottom:1px solid #EEF1F6;vertical-align:top}
-#rp td.r,#rp th.r{text-align:right;white-space:nowrap}
-#rp td .g{display:block;color:#8792A2;font-size:11px}
-#rp .bar{height:5px;border-radius:3px;background:var(--lb);overflow:hidden;margin-top:2px}#rp .bar i{display:block;height:100%;background:var(--blue)}
-#rp .rx{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#rp .rx div{border:1.5px solid var(--line);border-left:5px solid var(--or);border-radius:10px;padding:6px 10px}
-#rp .rx div b{font-size:13.2px}#rp .rx div em{font-style:normal;float:right;font-weight:900;color:#B35A12}
-#rp .rx div p{margin:2px 0 0;color:var(--sub);font-size:11.5px;line-height:1.5}
-#rp .miss{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px 12px;font-size:12px;color:var(--sub)}
-#rp .miss span::before{content:'☐ ';color:var(--blue)}
-#rp .foot{margin-top:12px;padding-top:8px;border-top:1px solid var(--line);font-size:10.5px;color:#8792A2;line-height:1.6;display:flex;justify-content:space-between;gap:12px}
-#rp .foot b{color:var(--blue)}
+#rp{width:794px;background:transparent}
+:where(.pg *){box-sizing:border-box;margin:0;padding:0}
+.pg{font-family:Pretendard,sans-serif;color:#222;font-size:11pt;line-height:1.65;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;height:297mm;padding:12mm 13mm 14mm;position:relative;page-break-after:always;overflow:hidden}
+.pg .pn{position:absolute;bottom:7mm;right:13mm;font-size:8pt;color:#aaa}
+.pg .hd{background:linear-gradient(100deg,#F4A055,#E8692A);color:#fff;border-radius:10px 10px 0 0;padding:14px 20px 16px;margin:0 0 16px}
+.pg .hd .tag{display:inline-block;background:rgba(255,255,255,.25);font-size:8pt;font-weight:700;padding:2px 10px;border-radius:20px}
+.pg .hd h1{font-size:17pt;font-weight:800;margin:5px 0 2px}
+.pg .hd p{font-size:9pt;opacity:.9}
+.pg h2{font-size:12pt;font-weight:700;color:#C4561A;border-bottom:1.5px solid #EE8B4E;padding-bottom:4px;margin:14px 0 8px}
+.pg .kpi{display:flex;background:linear-gradient(100deg,#F4A055,#E8692A);border-radius:10px;color:#fff;margin-bottom:6px}
+.pg .kpi div{flex:1;text-align:center;padding:10px 4px;border-right:1px solid rgba(255,255,255,.3)}
+.pg .kpi div:last-child{border:0}
+.pg .kpi small{display:block;font-size:7.8pt;opacity:.9}
+.pg .kpi b{font-size:14pt;font-weight:800}
+.pg .chart{width:100%;height:auto}
+.pg .gl{stroke:#eee}
+.pg .ax{font-size:10px;fill:#888;font-family:Pretendard}
+.pg .lg{text-align:center;font-size:8.5pt;color:#555;margin-top:2px}
+.pg .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 12px;vertical-align:-1px}
+.pg .box{border-left:4px solid;border-radius:6px;padding:11px 15px;margin:14px 0;font-size:10pt}
+.pg .box b{display:block;font-size:10.5pt;margin-bottom:3px}
+.pg .box ul{padding-left:16px}
+.pg .blue{background:#EEF4FF;border-color:#2F80F6}
+.pg .blue b{color:#1E5CC8}
+.pg .cream{background:#FFF6EE;border-color:#EE7A35}
+.pg .cream b{color:#C4561A}
+.pg .receipt{width:118mm;margin:6px auto 10px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:14px 18px 12px;font-size:9.2pt}
+.pg .receipt .cut{color:#bbb;font-size:8pt;text-align:center;letter-spacing:1px}
+.pg .receipt h3{text-align:center;font-size:12pt;margin:4px 0 8px}
+.pg .receipt .sec{color:#888;font-size:8.3pt;margin:8px 0 3px}
+.pg .rl{display:flex;justify-content:space-between;padding:1.5px 0;border-bottom:1px dotted #e4e4e4}
+.pg .rl.sum{font-weight:700;border-bottom:1.5px solid #333;padding:4px 0}
+.pg .receipt .tot{background:#1d1d1f;color:#fff;border-radius:6px;display:flex;justify-content:space-between;align-items:center;padding:9px 14px;margin-top:10px}
+.pg .receipt .tot b{font-size:15pt}
+.pg .receipt .rate{background:#EEF4FF;color:#1E5CC8;font-size:8.3pt;padding:3px 10px;border-radius:0 0 6px 6px}
+.pg .receipt .code{font-family:monospace;letter-spacing:-1px;text-align:center;font-size:15pt;margin-top:6px;overflow:hidden;white-space:nowrap;transform:scaleY(1.6)}
+.pg .sg{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.pg .sl{width:44px;flex:none;padding-top:2px}
+.pg .sb b{font-size:10.8pt}
+.pg .sb small{display:block;color:#888;font-size:8.6pt}
+.pg .sb p{font-size:10pt;margin-top:2px}
+.pg .bd{display:inline-block;text-align:center;border-radius:20px;color:#fff;font-size:8pt;font-weight:700;padding:2px 9px;line-height:1.5;white-space:nowrap}
+.pg .bd.r{background:#E5484D}
+.pg .bd.y{background:#F1A33B}
+.pg .bd.g{background:#2F80F6}
+.pg .bd.b{background:#9AA3AE}
+.pg .t{width:100%;border-collapse:collapse;font-size:9.8pt}
+.pg .t th{background:#FFF1E6;color:#9A4413;font-weight:700;padding:5px 7px;text-align:left;border-top:2px solid #EE8B4E}
+.pg .t td{padding:5px 7px;border-bottom:1px solid #eee}
+.pg .t .r{text-align:right}
+.pg .t .hi{color:#C4561A;font-weight:700}
+.pg .t .neg{color:#E5484D}
+.pg .t tr.ex td{color:#666;font-size:8.6pt;padding-top:0;background:#fcfcfc}
+.pg .ba{display:flex;align-items:center;gap:14px;margin:16px 0}
+.pg .bx{flex:1;border-radius:10px;padding:12px;text-align:center}
+.pg .bx small{display:block;font-size:8.5pt}
+.pg .bx b{display:block;font-size:20pt;font-weight:800}
+.pg .bx span{font-size:8.3pt}
+.pg .now{background:#4A4F57;color:#fff}
+.pg .after{background:linear-gradient(100deg,#F4A055,#E8692A);color:#fff}
+.pg .arr{font-size:20pt;color:#E8692A;font-weight:800}
+.pg .concl{display:flex;gap:8px;margin:10px 0}
+.pg .concl div{flex:1;background:#f7f8fa;border-radius:8px;padding:8px 10px;font-size:9.2pt}
+.pg .concl b{display:block;font-size:8.5pt;color:#888}
+.pg .todo{padding-left:20px;font-size:9.8pt}
+.pg .todo li{padding:2px 0}
+.pg .miss{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:9pt}
+.pg .miss span:before{content:'☐ ';color:#2F80F6}
+.pg .last{margin-top:12px}
+.pg .foot{font-size:7.8pt;color:#999;margin-top:6px}
+.pg .cover{height:100%;display:flex;flex-direction:column}
+.pg .cover .band{background:linear-gradient(100deg,#F4A055,#E8692A);color:#fff;text-align:center;border-radius:8px;padding:8px;font-size:9pt;letter-spacing:4px;font-weight:700}
+.pg .cover .ct{margin-top:105mm}
+.pg .cover .for{font-size:12pt;color:#555}
+.pg .cover h1{font-size:36pt;font-weight:800;line-height:1.25}
+.pg .cover h1 em{font-style:normal;color:#E8692A}
+.pg .cover .d{color:#777;margin-top:6px}
+.pg .cover .cf{margin-top:auto;border-top:2px solid #EE8B4E;padding-top:10px;margin-bottom:20mm}
+.pg .cover .cf span{display:block;font-size:8.5pt;color:#888}
+.pg .cover .cf b{font-size:13pt}
+.pg .t td{white-space:normal}
+.pg .t td:has(.bd){white-space:nowrap;text-align:center}
+.pg{background:#fff;color:#222}#rp .pg{margin:0 0 14px}#rp .pg:last-child{margin-bottom:0}
+.pg .chart{width:696px;height:auto;display:block}.pg .todo{padding-left:4px}.pg .todo p{padding:2px 0;font-size:9.8pt}.pg .todo b{color:#E8692A;margin-right:4px}
+.pg .t td.c{text-align:center;white-space:nowrap}
+.pg .cover .cf span{display:block}
+.pg .lead{font-size:10.5pt;margin:4px 0 10px}.pg .note{font-size:8.6pt;color:#888;margin:6px 0}
+.pg .goal{display:flex;gap:10px;margin:8px 0 4px}.pg .goal div{flex:1;border:1.5px solid #EE8B4E;border-radius:10px;padding:10px 14px}.pg .goal small{display:block;color:#C4561A;font-size:8.5pt;font-weight:700}.pg .goal b{font-size:14pt;font-weight:800}.pg .goal p{font-size:9.2pt;color:#555}
+.pg .t td.okc{color:#1E5CC8;font-weight:600}.pg .t td.muted{color:#999}.pg .t tr.tt td{font-weight:700;border-top:1.5px solid #333;background:#fafafa}.pg .t tr.hl td{background:#FFF6EE}.pg .t td.c{text-align:center}
+.pg .tbar{display:flex;height:16px;border-radius:8px;background:#eee;overflow:hidden;margin-top:4px}.pg .tfill{background:#9AA3AE}.pg .tover{background:#E8692A}.pg .tlab{display:flex;justify-content:space-between;font-size:8.5pt;color:#666;margin-top:3px}
+.pg .acc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}.pg .acc div{border:1.5px solid #EE8B4E;border-radius:10px;padding:10px 14px;position:relative}.pg .acc i{font-style:normal;color:#E8692A;font-weight:800;margin-right:4px}.pg .acc b{font-size:11.5pt}.pg .acc p{font-size:9pt;color:#555;margin:3px 0 6px;min-height:44px}.pg .acc em{font-style:normal;display:inline-block;background:#FFF1E6;color:#9A4413;font-weight:700;font-size:9.5pt;padding:2px 10px;border-radius:12px}
+.pg .c3{display:flex;gap:8px;margin:2px 0 10px}.pg .c3 div{flex:1;background:#f7f8fa;border-radius:10px;padding:9px 12px}.pg .c3 b{font-size:11.5pt;color:#C4561A}.pg .c3 small{display:block;font-size:8.2pt;color:#888}.pg .c3 p{font-size:8.8pt;margin-top:3px}
+.pg .isa td:first-child{width:96px;font-weight:700;color:#9A4413;background:#FFF8F2}.pg .isa td.hi{color:#C4561A}
+.pg .steps div{border-left:3px solid #EE8B4E;padding:4px 12px;margin:6px 0}.pg .steps b{font-size:10.5pt}.pg .steps p{font-size:9.4pt;color:#444}
+.pg .last-t p{font-size:11pt;line-height:1.85;margin:0 0 14px}.pg .foot{font-size:8pt;color:#999;margin-top:18px}
+
 </style>
 </head>
 <body>
@@ -508,7 +574,7 @@ function summarizeLedger(rows) {
   for (let i = 0; i < rows.length && hi < 0; i++) { const r = rows[i] || []; const j = r.findIndex(x => String(x ?? '').trim() === '날짜'); if (j >= 0 && want.every((w, k) => String(r[j + k] ?? '').trim() === w)) { hi = i; off = j; } }
   if (hi < 0) throw Error('가계부 내역의 열(날짜·타입·대분류·금액·결제수단…)이 뱅크샐러드 형식과 다릅니다.');
   const Y = String(CONFIG.year), z = Object.fromEntries(ITEMS.map(x => [x[0], 0]));
-  const s = { kind: 'bank', v: z, card: 0, cardN: 0, count: 0, other: 0, months: new Set(), min: '', max: '', cashAcc: 0, top: {} };
+  const s = { kind: 'bank', v: z, card: 0, cardN: 0, count: 0, other: 0, months: new Set(), min: '', max: '', cashAcc: 0, top: {}, mon: {}, cat: { inc: {}, exp: {}, sav: {} } };
   const add = (k, a, why) => { s.v[k] += a; (s.top[k] = s.top[k] || []).push([a, why]); };
   for (let i = hi + 1; i < rows.length; i++) {
     const r = (rows[i] || []).slice(off); if (!r.some(x => x !== null && x !== undefined && x !== '')) continue;
@@ -519,6 +585,8 @@ function summarizeLedger(rows) {
     if (type !== '이체' && /꺼내기|채우기/.test(desc)) continue;   // 원본: 뱅샐 '꺼내기·채우기'는 내 돈 이동
     s.count++; s.months.add(d.slice(0, 7)); if (!s.min || d < s.min) s.min = d; if (!s.max || d > s.max) s.max = d;
     const txt = cat + ' ' + sub + ' ' + desc, why = `${d.slice(5)} ${desc || sub}`;
+    { const mm = (s.mon[d.slice(0, 7)] ||= { inc: 0, exp: 0, sav: 0 }); if (type === '수입') mm.inc += amt; else if (type === '지출') mm.exp += amt; else if (/연금|청약|적금|저축|투자|IRP|증권/i.test(txt)) mm.sav += amt; }
+    { const sec = type === '수입' ? 'inc' : type === '지출' ? 'exp' : /연금|청약|적금|저축|투자|IRP|증권|ISA/i.test(txt) ? 'sav' : ''; if (sec) { const key = sec === 'sav' ? (desc || sub || cat) : (cat || sub || '기타'); s.cat[sec][key] = (s.cat[sec][key] || 0) + amt; } }
     if (type !== '수입') {
       if (/IRP|퇴직연금/i.test(txt)) { add('irp', amt, why); continue; }
       if (/연금저축/.test(txt)) { add('psav', amt, why); continue; }
@@ -618,11 +686,12 @@ function summarizeForm(rows) {
   const kept = entries.filter(e => e.month.startsWith(Y) && (!asOf || e.month <= asOf));
   if (!kept.length) throw Error(`가계부양식에 ${CONFIG.year}년 금액이 없습니다. (적힌 달: ${[...new Set(entries.map(e => e.month))].sort().join(', ')})`);
   const z = Object.fromEntries(ITEMS.map(x => [x[0], 0]));
-  const s = { kind: 'form', v: z, count: kept.length, months: new Set(), top: {}, labels: {} };
+  const s = { kind: 'form', v: z, count: kept.length, months: new Set(), top: {}, labels: {}, mon: {}, cat: { inc: {}, exp: {}, sav: {} } };
   const add = (k, e) => { s.v[k] += e.amount; (s.top[k] = s.top[k] || []).push([e.amount, `${e.month.slice(5)}월 ${e.label}`]); (s.labels[k] = s.labels[k] || new Set()).add(e.label); };
   const spendMonths = new Set();
   for (const e of kept) {
     s.months.add(e.month); if (e.section === 'expense') spendMonths.add(e.month);
+    { const mm = (s.mon[e.month] ||= { inc: 0, exp: 0, sav: 0 }); mm[{ income: 'inc', expense: 'exp', saving: 'sav' }[e.section]] += e.amount; const cs = s.cat[{ income: 'inc', expense: 'exp', saving: 'sav' }[e.section]]; cs[e.label] = (cs[e.label] || 0) + e.amount; }
     const [k, card] = formKey(e.section, e.label);
     if (k) add(k, e); if (card) add(card, e);
   }
@@ -641,7 +710,7 @@ function combineLedgers(b, f) {
     v[k] = src ? src.fv[k] : 0; from[k] = src ? src.kind : '';
   }
   const span = [b && `뱅크샐러드 ${b.span}`, f && `가계부양식 ${f.span}`].filter(Boolean).join(' · ');
-  return { v, from, span, bank: b, form: f, cardFrom: fCard ? 'form' : bCard ? 'bank' : '', cashAcc: b ? b.cashAcc : 0, file: (f || b).file };
+  return { v, from, span, bank: b, form: f, cardFrom: fCard ? 'form' : bCard ? 'bank' : '', cashAcc: b ? b.cashAcc : 0, file: (f || b).file, mon: (f && f.mon) || (b && b.mon) || null, cat: (f && f.cat) || (b && b.cat) || null };
 }
 function applyLedger() {
   const L = ledger, keep = k => vals[k] > 0 && files.some(f => f.status === 'ok'); // PDF에 금액이 있으면 PDF 우선
@@ -743,46 +812,323 @@ $('#go4').onclick = () => {
   $('#e3').textContent = ''; show('report'); renderReport();
 };
 $('#editBtn').onclick = () => { renderItems(!files.some(f => f.status === 'ok')); show('s3'); };
+/* ── 보고서(전체판 18쪽: 재무현황보고서 38쪽 틀을 연말정산에 맞춰 옮김 — 12-29 23:23) ── */
+const man0 = n => Math.round((n || 0) / 1e4).toLocaleString('ko-KR') + '만';
+const BADGE = { '위험': 'r', '주의': 'y', '양호': 'g', '참고': 'b' };
+const badge = s => `<span class="bd ${BADGE[s]}">${s}</span>`;
+const phead = (tag, title, sub) => `<div class="hd"><span class="tag">${tag}</span><h1>${title}</h1><p>${sub}</p></div>`;
+function bars(ms) {
+  const W = 640, H = 210, L = 46, B = 26;
+  const mx = Math.max(1, ...ms.flatMap(x => [x.inc, x.exp, x.sav]));
+  const step = 10 ** (String(Math.max(1, Math.floor(mx / 4e4))).length - 1) * 1e4;
+  const top = (Math.floor(mx / (step * 4)) + 1) * step * 4;
+  const gw = (W - L) / ms.length, bw = Math.min(14, gw / 4.2);
+  const s = [`<svg viewBox="0 -14 ${W} ${H + B + 14}" width="696" height="${Math.round(696 * (H + B + 14) / W)}" class="chart" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, sans-serif">`];
+  for (let i = 0; i < 5; i++) { const y = H - H * i / 4; s.push(`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="#eee"/><text x="${L - 6}" y="${y + 4}" font-size="10" fill="#888" text-anchor="end">${man0(top * i / 4)}</text>`); }
+  ms.forEach((x, k) => {
+    const cx = L + gw * k + gw / 2;
+    [[x.inc, '#2F80F6'], [x.exp, '#EE7A35'], [x.sav, '#0D3B8E']].forEach(([a, c], j) => { const h = H * Math.max(a, 0) / top; s.push(`<rect x="${cx - bw * 1.5 + j * bw}" y="${H - h}" width="${bw - 1.5}" height="${h}" rx="2" fill="${c}"/>`); });
+    s.push(`<text x="${cx}" y="${H + 17}" font-size="10" fill="#888" text-anchor="middle">${+x.m.slice(5)}월</text>`);
+  });
+  s.push('</svg><div class="lg"><i style="background:#2F80F6"></i>소득<i style="background:#EE7A35"></i>지출<i style="background:#0D3B8E"></i>저축·투자</div>');
+  return s.join('');
+}
+function buildReport() {
+  const r = calc(vals, form), g = form.gross, name = E(form.name || '고객');
+  const tax = r.tax * 1.1, paidKnown = form.paid !== null, paid = paidKnown ? form.paid : guessPaid(form);
+  const refund = Math.round((paid - r.tax) * 1.1);
+  const gain = patch => Math.round(tax - calc({ ...vals, ...patch }, form).tax * 1.1);
+  const Y1 = CONFIG.year + 1;
+  // 가계부 달별 흐름
+  const L = ledger, monObj = L && L.mon ? L.mon : null;
+  let ms = monObj ? Object.keys(monObj).sort().map(m => ({ m, ...monObj[m] })) : [];
+  if (ms.some(x => x.inc > 0)) ms = ms.filter(x => x.inc > 0);
+  const nm = ms.length, span = nm ? `${+ms[0].m.slice(5)}월~${+ms.at(-1).m.slice(5)}월 · ${nm}개월` : '';
+  const full = ms.filter(x => x.exp > 0), left = full.map(x => x.inc - x.exp - x.sav);
+  const avgLeft = full.length ? left.reduce((a, b) => a + b, 0) / full.length : null;
+  const avgSav = full.length ? full.reduce((a, x) => a + x.sav, 0) / full.length : 0;
+  const negM = full.filter(x => x.inc - x.exp - x.sav < 0).map(x => +x.m.slice(5));
+  const noExp = ms.filter(x => !x.exp).map(x => +x.m.slice(5));
+  const tight = avgLeft !== null && (avgLeft < 75e4 || negM.length >= 2);
+  const avg = (arr, k) => arr.length ? arr.reduce((a, x) => a + x[k], 0) / arr.length : 0;
+  const aInc = nm ? avg(ms, 'inc') : 0, aExp = full.length ? avg(full, 'exp') : 0, aSav = full.length ? avgSav : avg(ms, 'sav');
+  const mC = L ? ((L.form || L.bank || {}).mCount || 12) : 12;
+  const per = k => (L && L.from && L.from[k] ? vals[k] / mC : vals[k] / 12);   // 한 달 평균(가계부에서 온 값은 적힌 달 수로)
+  const CAT = L && L.cat ? L.cat : null;
+  // ── 처방 ──
+  const pens = vals.psav + vals.irp, room = Math.max(0, 9e6 - Math.min(vals.psav, 6e6) - vals.irp);
+  const fillP = upto => { const want = Math.max(0, upto - Math.min(vals.psav, 6e6) - vals.irp); const a = Math.min(want, 6e6 - Math.min(vals.psav, 6e6)); return { psav: vals.psav + a, irp: vals.irp + (want - a) }; };
+  const p900 = room > 0 ? fillP(9e6) : null, g900 = p900 ? gain(p900) : 0;
+  const c = r.card, mv = c.used > c.line ? Math.min(vals.credit, c.used - c.line) : 0;
+  const cPatch = mv > 0 ? { credit: vals.credit - mv, debit: vals.debit + mv } : null, gchk = cPatch ? gain(cPatch) : 0;
+  const subOk = form.homeless && g <= 7e7, sPatch = subOk && vals.sub < 3e6 ? { sub: 3e6 } : null, gsub = sPatch ? gain(sPatch) : 0;
+  const ghome = vals.home < 1e5 ? gain({ home: 1e5 }) : 0;
+  const rx = [], plan = {}; let planLabel = [];
+  if (r.tax > 0) {
+    if (p900 && tight && pens < 3e6) {
+      const p300 = fillP(3e6), g300 = gain(p300);
+      rx.push(['연금저축 1단계', pens ? man(pens) : '0원', '연 300만 원', '월 25만 원', g300, `넣은 돈의 ${(r.rate * 100).toFixed(1)}%가 돌아옵니다. ${negM.length ? negM.join('·') + '월 남은 돈이 마이너스였으니' : '매달 남는 돈이 크지 않으니'} 900만 원을 한 번에 채우기보다 월 25만 원부터 시작합니다.`]);
+      Object.assign(plan, p300); planLabel.push('연금 1단계');
+      rx.push(['연금저축·IRP 끝까지', pens ? man(pens) : '0원', '연 900만 원', '월 75만 원', g900, '매달 남는 돈이 생기면 2단계로 올립니다. 55세 전에 꺼내면 돌려받은 세금을 다시 냅니다.']);
+    } else if (p900) {
+      rx.push(['연금저축·IRP', pens ? man(pens) : '0원', '연 900만 원', '월 75만 원', g900, `넣은 돈의 ${(r.rate * 100).toFixed(1)}%가 돌아옵니다. 연금저축 50만 원+IRP 25만 원으로 나누면 한도에 딱 맞습니다. 55세 전에 꺼내면 돌려받은 세금을 다시 냅니다.`]);
+      Object.assign(plan, p900); planLabel.push('연금 한도');
+    }
+    if (sPatch && gsub > 0) { rx.push(['주택청약', vals.sub ? man(vals.sub) : '0원', '연 300만 원', '월 25만 원', gsub, '무주택 세대주·총급여 7천만 원 이하면 넣은 돈의 40%를 소득에서 뺍니다. 내 집 마련 1순위 통장이기도 합니다.']); Object.assign(plan, sPatch); planLabel.push('청약'); }
+    if (cPatch && gchk > 0) { rx.push(['문턱 넘은 뒤엔 체크카드', `신용카드 ${man(vals.credit)}`, `넘는 ${man(mv)}은 체크`, '카드만 바꾸기', gchk, `총급여의 25%(${man(c.line)})까지는 혜택 좋은 신용카드, 넘는 부분은 체크카드·현금영수증으로 쓰면 공제율이 15%에서 30%로 올라갑니다. 돈을 더 쓰는 처방이 아닙니다.`]); Object.assign(plan, cPatch); planLabel.push('체크카드'); }
+  }
+  const planGain = Object.keys(plan).length ? gain(plan) : 0;
+  // ── 신호등 ──
+  const sig = [];
+  sig.push(['연금저축·IRP', '연 900만 원(월 75만 원)', pens ? man(pens) : '0원', pens === 0 ? '위험' : pens < 9e6 ? '주의' : '양호',
+    pens ? `지금은 ${won(r.cr.pension)}만 돌려받습니다.${g900 > 0 ? ` 한도까지 채우면 1년에 ${won(g900)}을 더 돌려받습니다.` : ''}` : `넣은 돈이 없어 이 칸에서 돌려받는 돈이 0원입니다.${g900 > 0 ? ` 한도까지 채우면 1년에 ${won(g900)}입니다.` : ''}`]);
+  if (c.used <= c.line) sig.push(['카드 사용액', `총급여 25%(${man(c.line)}) 넘는 부분부터`, man(c.used), '참고', '아직 문턱 아래라 공제가 0원입니다. 공제를 위해 더 쓸 필요는 없습니다.']);
+  else sig.push(['카드 사용액', `문턱 ${man(c.line)} 넘은 뒤엔 체크카드`, vals.debit ? `${man(c.used)} (체크 ${man(vals.debit)})` : `${man(c.used)} 전부 신용`, gchk > 0 ? '주의' : '양호', gchk > 0 ? `문턱을 넘은 ${man(c.used - c.line)} 중 신용카드 몫을 체크카드로 썼다면 ${won(gchk)}을 더 돌려받았습니다.` : '문턱을 넘었고 공제를 잘 받고 있습니다.']);
+  if (subOk) sig.push(['주택청약', '연 300만 원(월 25만 원)', vals.sub ? man(vals.sub) : '0원', vals.sub === 0 ? '위험' : vals.sub < 3e6 ? '주의' : '양호', vals.sub >= 3e6 ? '한도를 채웠습니다.' : `무주택 세대주라 받을 수 있는 공제입니다. 월 25만 원이면 ${won(gain({ sub: 3e6 }))}이 돌아옵니다.`]);
+  else sig.push(['주택청약', '무주택 세대주만 공제', vals.sub ? man(vals.sub) : '0원', '참고', form.homeless ? '총급여 7천만 원을 넘으면 청약 납입액은 공제가 안 됩니다.' : '집이 있으면 청약 납입액은 공제가 안 됩니다. 청약 자격 유지용으로 월 10만 원이면 충분합니다.']);
+  if (form.homeless && g <= 8e7 && vals.rent > 0) sig.push(['월세 세액공제', '무주택·총급여 8천만 원 이하', man(vals.rent), '양호', `${won(r.cr.rent || 0)}을 돌려받습니다. 관리비가 섞여 있으면 빼야 하고, 계약서·이체 내역을 꼭 챙기십시오.`]);
+  else sig.push(['월세 세액공제', '무주택·총급여 8천만 원 이하', vals.rent ? man(vals.rent) : '해당 없음', '참고', form.homeless ? (g > 8e7 ? '총급여 8천만 원을 넘어 해당되지 않습니다.' : '월세를 내고 계시면 계약서·이체 내역으로 1년 월세의 15~17%를 돌려받습니다.') : '집이 있어 해당되지 않습니다.']);
+  sig.push(['보장성 보험료', '연 100만 원까지 12%', man(vals.ins), vals.ins >= 1e6 ? '양호' : '주의', vals.ins >= 1e6 ? `한도를 채워 ${won(r.cr.ins || 0)}을 돌려받습니다. 공제 때문에 보험을 더 들 필요는 없습니다.` : '한도가 남아 있지만 공제 때문에 보험을 더 들 필요는 없습니다.']);
+  sig.push(['의료비', `총급여 3%(${man(g * .03)}) 넘는 부분`, vals.med ? man(vals.med) : '0원', '참고', vals.med < g * .03 ? '문턱 아래라 공제가 0원입니다. 안경·렌즈 영수증(1명 50만 원)을 더하면 넘을 수도 있습니다.' : `문턱을 넘어 ${won(r.cr.med || 0)}을 돌려받습니다.`]);
+  if (form.kids > 0 || vals.edu > 0) sig.push(['교육비', '본인 전액·자녀 1명 300만(대학 900만) 15%', vals.edu ? man(vals.edu) : '0원', vals.edu > 0 ? '양호' : '참고', vals.edu > 0 ? `${won(r.cr.edu || 0)}을 돌려받습니다. 초중고 학원비는 안 되고, 취학 전 아이 학원·체육시설은 됩니다.` : '자녀 학비·교복·취학 전 학원비가 있으면 영수증을 챙기십시오.']);
+  sig.push(['기부금(고향사랑 포함)', '고향사랑 10만 원까지 전액', (vals.don + vals.home) ? man(vals.don + vals.home) : '0원', vals.home >= 1e5 ? '양호' : '참고', vals.home >= 1e5 ? '고향사랑기부금 10만 원을 채워 전액 돌려받습니다.' : `고향사랑기부금 10만 원을 내면 ${won(ghome)}이 돌아오고 3만 원어치 답례품도 받습니다. 12월 31일까지 낸 것만 올해 칸에 들어갑니다.`]);
+  const ord = { '위험': 0, '주의': 1, '양호': 2, '참고': 3 }; sig.sort((a, b) => ord[a[3]] - ord[b[3]]);
+  const good = sig.filter(s => s[3] === '양호').map(s => s[0]), warn = sig.filter(s => s[3] === '주의').map(s => s[0]), bad = sig.filter(s => s[3] === '위험').map(s => s[0]);
+  const eff = g ? tax / g * 100 : 0;
+  const crNames = { wage: '근로소득세액공제', kids: '자녀세액공제', marry: '결혼세액공제', pension: '연금저축·IRP', ins: '보장성 보험료', med: '의료비', edu: '교육비', don: '기부금', rent: '월세 세액공제', std: '표준세액공제' };
+  const P = [];
+  // ── 1 표지 ──
+  P.push(`<div class="cover"><div class="band">연 말 정 산 진 단 보 고 서</div>
+    <div class="ct"><p class="for">${name}님을 위한</p><h1><em>연말정산</em> 진단 보고서</h1><p class="d">${CONFIG.year}년 귀속 · ${nm ? `가계부 ${nm}개월 분석` : '입력 자료 분석'}</p></div>
+    <div class="cf"><span>담당</span><b>${E(CONFIG.team)}</b>${CONFIG.contact ? `<span style="margin-top:2px">${E(CONFIG.contact)}</span>` : ''}</div></div>`);
+  // ── 2 요약 ──
+  const bigCr = Object.entries(r.cr).sort((a, b) => b[1] - a[1])[0] || ['wage', 0];
+  const empty = bad.concat(warn);
+  const first = (refund >= 0 ? `${name}님, 올해는 ${man(refund)}을 돌려받는 쪽입니다. ` : `${name}님, 올해는 ${man(-refund)}을 더 낼 수 있는 쪽입니다. `) +
+    (planGain > 0 ? `다만 ${empty.slice(0, 2).join('·')} 칸이 비어 있어 내년에 ${man(planGain)}을 더 받을 여지가 남아 있습니다. 차례대로 보시면 됩니다.` : r.tax <= 0 ? '낼 세금이 이미 0원이라 공제를 더 늘려도 돌려받는 돈은 늘지 않습니다.' : '받을 수 있는 칸은 대부분 채워져 있습니다.');
+  P.push(phead('요약', `${name}님의 연말정산 요약`, `${CONFIG.year}년 귀속${span ? ' · 가계부 ' + span : ''} · 총급여 ${man(g)}`) + `
+    <div class="kpi"><div><small>${refund >= 0 ? '돌려받을 돈(어림)' : '더 낼 돈(어림)'}</small><b>${man(Math.abs(refund))}</b></div><div><small>올해 낼 세금</small><b>${man(tax)}</b></div>
+    <div><small>실제 세율</small><b>${eff.toFixed(1)}%</b></div><div><small>세액공제로 줄인 세금</small><b>${man(Math.min(r.crSum, r.t0))}</b></div><div><small>내년 더 받을 여지</small><b>+${man(planGain)}</b></div></div>
+    ${nm ? `<h2>월별 소득 · 지출 · 저축</h2>${bars(ms)}` : ''}
+    <div class="box blue"><b>한눈에 보기</b><ul>
+      ${nm ? `<li>${nm}개월 소득 ${man(ms.reduce((a, x) => a + x.inc, 0))} · 지출 ${man(ms.reduce((a, x) => a + x.exp, 0))}${noExp.length ? `(${noExp.join('·')}월 지출 미입력)` : ''} · 저축·투자 ${man(ms.reduce((a, x) => a + x.sav, 0))}</li>` : ''}
+      <li>가장 큰 공제 ${crNames[bigCr[0]] || bigCr[0]} ${won(bigCr[1])}</li>
+      <li>비어 있는 칸: ${empty.length ? empty.join(' · ') : '없음'}</li></ul></div>
+    <div class="box cream"><b>${name}님, 먼저 이 말씀부터 드립니다</b><p>${first}</p></div>`);
+  // ── 3 드리는 말씀 ──
+  P.push(phead('드리는 말씀', '연말정산의 진짜 목표부터 정합시다', '많이 돌려받는 것보다 먼저 정할 것이 있습니다') + `
+    <p class="lead">${name}님, 13월의 월급은 보너스가 아닙니다. 1년 동안 월급에서 미리 떼어 간 세금을 다시 계산해서, 더 낸 만큼 돌려받는 것입니다. 그래서 연말정산의 목표는 "많이 돌려받기"가 아니라 <b>세금으로 나갈 돈을 내 자산으로 옮기는 것</b>입니다.</p>
+    <div class="goal"><div><small>목표 ① 살 집 하나</small><b>자산 칸</b><p>주택청약(소득공제)·ISA(비과세)<br>집을 만들 돈에 붙는 혜택</p></div><div><small>목표 ② 일 안 해도 나오는 소득 하나</small><b>소득 칸</b><p>연금저축·IRP(세액공제)·연금보험(비과세)<br>노후 소득을 만들 돈에 붙는 혜택</p></div></div>
+    <h2>세금 혜택도 두 트랙으로 나눕니다</h2>
+    <p>나라가 세금을 깎아 주는 칸은 대부분 이 두 목표에 붙어 있습니다. 집을 만들 돈은 청약·ISA에, 노후 소득을 만들 돈은 연금 계좌에 담으면 같은 돈을 모으면서 세금이 돌아옵니다. 반대로 소비로 받는 공제(카드)는 총급여의 25%를 넘게 써야 시작되고 공제율도 낮습니다. 쓰는 돈보다 모으는 돈에서 돌려받는 것이 순서입니다.</p>
+    <div class="box cream"><b>거꾸로 계산합니다</b><p>1월에 결과를 보면 바꿀 수 있는 것이 없습니다. 내년 12월 31일에 받고 싶은 결과를 먼저 정하고, 거기서 거꾸로 매달 넣을 금액을 정하면 이번 달 할 일이 나옵니다. 이 보고서는 그 순서대로 썼습니다: 지금 숫자 → 비어 있는 칸 → 바꾼 뒤 숫자 → 이번 달 할 일.</p></div>
+    <div class="box blue"><b>돌려받은 돈도 두 트랙으로</b><p>환급금은 쓰면 그걸로 끝이지만, 다시 연금 계좌에 넣으면 내년에 또 세금이 돌아옵니다. 돌려받은 돈을 어디에 둘지는 2부의 통장 쪼개기에서 정합니다.</p></div>`);
+  // ── 4 한눈에 보기: 월급 흐름과 세금 ──
+  const mPaid = paid * 1.1 / 12, mSoc = vals.soc / 12;
+  const mCard = c.used / 12, mIns = per('ins'), mRent = per('rent'), mPens = (L && L.from && (L.from.psav || L.from.irp) ? pens / mC : pens / 12), mSub = per('sub');
+  const mOtherSav = Math.max(0, aSav - mPens - mSub);
+  const mOtherExp = nm ? Math.max(0, aExp - mCard - mIns - mRent) : 0;
+  const flow = [
+    ['미리 낸 세금(소득세·지방세)', mPaid, '연말정산에서 다시 계산', ''],
+    ['국민연금·건강·고용보험', mSoc, '전액 소득공제', 'ok'],
+    ['보장성 보험료', mIns, '100만 원까지 12% 세액공제', mIns ? 'ok' : ''],
+    ['월세', mRent, form.homeless && g <= 8e7 ? '15~17% 세액공제' : '해당 없음', mRent && form.homeless && g <= 8e7 ? 'ok' : ''],
+    ['연금저축·IRP', mPens, `${(r.rate * 100).toFixed(1)}% 세액공제`, mPens ? 'ok' : ''],
+    ['주택청약', mSub, subOk ? '40% 소득공제' : '공제 안 됨', mSub && subOk ? 'ok' : ''],
+    ['그 외 저축·투자', mOtherSav, 'ISA에 담으면 비과세', ''],
+    ['카드로 쓴 돈', mCard, `25%(월 ${man(c.line / 12)}) 넘는 부분 공제`, c.used > c.line ? 'ok' : ''],
+    ['그 외 지출(관리비·이체 등)', mOtherExp, '공제 안 됨', ''],
+  ].filter(x => x[1] > 0);
+  const okSum = flow.filter(x => x[3] === 'ok').reduce((a, x) => a + x[1], 0);
+  P.push(phead('한눈에 보기', `${name}님의 월급 흐름과 세금`, nm ? `가계부 ${span} 평균 · 한 달 기준` : '입력하신 1년 금액을 12로 나눈 한 달 기준') + `
+    <div class="kpi"><div><small>월 소득</small><b>${nm ? man(aInc) : man(g / 12)}</b></div><div><small>월 저축·투자</small><b>${nm ? man(aSav) : man(mPens + mSub)}</b></div>
+    <div><small>저축률</small><b>${nm && aInc ? Math.round(aSav / aInc * 100) : '-'}%</b></div><div><small>월급에서 미리 낸 세금</small><b>${man(mPaid)}</b></div><div><small>공제가 붙는 돈</small><b>${man(okSum)}</b></div></div>
+    ${nm ? '' : '<p class="note">가계부가 없어 월 소득은 총급여÷12(세전)로 적었습니다.</p>'}
+    <h2>한 달에 나가는 돈 — 연말정산에서 어떻게 되나</h2>
+    <table class="t"><thead><tr><th>나가는 돈</th><th class="r">한 달</th><th>연말정산에서</th></tr></thead><tbody>${flow.map(([a, b, x, ok]) => `<tr><td>${a}</td><td class="r">${man(b)}</td><td class="${ok ? 'okc' : 'muted'}">${ok ? '✓ ' : ''}${x}</td></tr>`).join('')}</tbody></table>
+    <div class="box cream"><b>${name}님, 먼저 이 말씀부터 드립니다</b><p>1년 동안 월급에서 세금으로 ${man(paid * 1.1)}${paidKnown ? '' : '(어림)'}이 먼저 빠져나갔습니다. 연말정산은 이 돈을 다시 계산하는 날입니다. 위 표에서 ✓가 붙은 돈만 세금을 줄여 줍니다. ${mOtherSav > 0 ? `그 외 저축·투자 월 ${man(mOtherSav)}은 지금 세금 혜택이 없는 자리에 있습니다. 같은 돈을 연금·청약·ISA로 옮기는 것만으로 결과가 달라집니다.` : '모으는 돈을 연금·청약 칸에 먼저 두면 결과가 달라집니다.'}</p></div>`);
+  // ── 5 영수증 ──
+  const dedRows = [['근로소득공제', r.wd], [`인적공제(${form.people}명)`, r.person], ['4대보험', r.pension + (r.itemized ? r.health : 0)], ['카드 사용액', r.card.ded], ['주택 관련', r.itemized ? r.houseD : 0]];
+  const crRows = Object.entries(r.cr).filter(x => x[1] > 0).map(([k, x]) => [crNames[k] || k, x]);
+  const li = (a, b, cls = '') => `<div class="rl ${cls}"><span>${a}</span><span>${b}</span></div>`;
+  const rec = [li('총급여', '+' + won(g))].concat(dedRows.filter(x => x[1] > 0).map(([a, b]) => li('· ' + a, '-' + won(b))), [li('세금 매기는 돈(과세표준)', won(r.taxBase), 'sum')]).join('');
+  const rec2 = [li('공제 전 세금(산출세액)', won(r.t0))].concat(crRows.map(([a, b]) => li('· ' + a, '-' + won(b))), [li('올해 낼 세금(지방세 포함)', won(tax), 'sum'), li(paidKnown ? '회사가 미리 뗀 세금' : '월급에서 미리 낸 세금(어림)', won(paid * 1.1))]).join('');
+  P.push(phead('세금', `${name}님의 ${CONFIG.year}년 세금 영수증`, '총급여에서 시작해 돌려받을 돈까지, 한 줄씩 따라가면 됩니다') + `
+    <div class="receipt"><div class="cut">✂ - - - - - - - - - - - - - - - - - - - - - -</div><h3>나의 ${CONFIG.year}년 세금 영수증</h3>
+      <div class="sec">[ 1단계 · 세금 매길 돈 줄이기 = 소득공제 ]</div>${rec}
+      <div class="sec">[ 2단계 · 세금에서 바로 빼기 = 세액공제 ]</div>${rec2}
+      <div class="tot"><span>${refund >= 0 ? '돌려받을 돈(어림)' : '더 낼 돈(어림)'}</span><b>${won(Math.abs(refund))}</b></div><div class="rate">실제 세율 ${eff.toFixed(1)}%${paidKnown ? '' : ' · 회사가 뗀 세금은 월급으로 어림'}</div>
+      <div class="code">${'|'.repeat(70)}</div></div>
+    <div class="box blue"><b>소득공제와 세액공제, 한 줄로</b><p>소득공제는 세금을 매기는 돈을 줄이는 것이고, 세액공제는 다 계산된 세금에서 바로 빼는 것입니다. 같은 100만 원이라도 세액공제가 더 확실하게 내 통장으로 돌아옵니다.</p></div>`);
+  // ── 6 신호등 ──
+  P.push(phead('1부', '공제 성적표 — 칸별 신호등', '돌려받을 수 있는 칸을 기준과 비교했습니다. 위에서부터 잡으면 됩니다') + `
+    <div class="box cream"><b>왜 성적표라고 부르냐면</b><p>연말정산 결과는 1년 동안 어느 칸을 채웠는지의 성적표입니다. 1월에 결과만 보면 바꿀 수 있는 게 없습니다. 칸을 알면 올해 1월부터 채울 수 있습니다.</p></div>` +
+    sig.map(s => `<div class="sg"><div class="sl">${badge(s[3])}</div><div class="sb"><b>${s[0]}</b><small>기준 ${s[1]} · 현재 ${s[2]}</small><p>${s[4]}</p></div></div>`).join(''));
+  // ── 7 카드 소비 정리 ──
+  const low = g <= 7e7;
+  const kinds = [['신용카드', vals.credit + (low ? 0 : vals.culture), .15], ['체크카드·현금영수증', vals.debit, .3], ['도서·공연·체육시설', low ? vals.culture : 0, .3], ['전통시장', vals.market, .4], ['대중교통', vals.transit, .4]];
+  let rest = c.line; const kRows = kinds.map(([k, a, rt]) => { const u = Math.min(a, rest); rest -= u; return [k, a, rt, a - u]; });
+  const usedPct = c.line ? Math.min(100, c.used / c.line * 100) : 0;
+  const cardBar = `<div class="tbar"><div class="tfill" style="width:${(c.used > c.line ? c.line / c.used : usedPct / 100) * 100}%"></div>${c.used > c.line ? `<div class="tover" style="width:${(1 - c.line / c.used) * 100}%"></div>` : ''}</div>
+    <div class="tlab"><span>문턱 = 총급여 25% ${man(c.line)}</span><span>1년 카드 사용 ${man(c.used)}${c.used > c.line ? ` · 넘은 돈 ${man(c.used - c.line)}` : ` · 문턱까지 ${man(c.line - c.used)}`}</span></div>`;
+  const cls = lbl => { if (/보험|실비/.test(lbl)) return '보험료 세액공제'; if (/월세/.test(lbl)) return '월세 세액공제'; if (/병원|의료|약국|치료/.test(lbl)) return '의료비+카드'; if (/학비|등록금|유치원|어린이집|교복/.test(lbl)) return '교육비'; if (/기부|후원|헌금|십일조/.test(lbl)) return '기부금'; if (/생활비/.test(lbl)) return '카드 공제'; if (/관리비|공과금|세금|대출|원리금|할부|이자|전세|경조|축의|부의|용돈|부모님|이체|금융|주거|송금|해외|상품권/.test(lbl)) return ''; if (/교통/.test(lbl)) return '카드(버스·지하철은 40%)'; return '카드 공제'; };
+  const expList = CAT ? Object.entries(CAT.exp || {}).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]) : [];
+  const expTot = expList.reduce((a, x) => a + x[1], 0);
+  const noDed = expList.filter(x => !cls(x[0])).reduce((a, x) => a + x[1], 0);
+  P.push(phead('소비', `${name}님의 소비 정리 — 공제되는 돈 · 안 되는 돈`, '같은 돈을 써도 결제 수단과 쓰는 곳에 따라 공제율이 다릅니다') + `
+    <h2>카드 공제 문턱</h2>${cardBar}
+    <table class="t" style="margin-top:8px"><thead><tr><th>결제 수단</th><th class="r">1년 사용</th><th class="r">공제율</th><th class="r">문턱 넘은 돈</th><th class="r">공제(소득공제)</th></tr></thead><tbody>${kRows.map(([k, a, rt, o]) => `<tr><td>${k}</td><td class="r">${a ? man(a) : '-'}</td><td class="r">${rt * 100}%</td><td class="r">${o ? man(o) : '-'}</td><td class="r">${o ? man(o * rt) : '-'}</td></tr>`).join('')}<tr class="tt"><td>합계(한도 적용 후)</td><td class="r">${man(c.used)}</td><td></td><td class="r">${man(Math.max(0, c.used - c.line))}</td><td class="r">${man(c.ded)}</td></tr></tbody></table>
+    <p class="note">문턱은 공제율이 낮은 신용카드부터 채운 것으로 계산합니다(실제 규칙). 그래서 문턱 넘은 뒤에 쓰는 체크카드·전통시장·대중교통이 공제에 그대로 잡힙니다.</p>
+    ${expList.length ? `<h2>지출 항목별 — 어느 칸으로 가나 (${L.span || ''})</h2>
+    <table class="t"><thead><tr><th>항목</th><th class="r">금액</th><th class="r">비중</th><th>연말정산에서</th></tr></thead><tbody>${expList.slice(0, 9).map(([k, a]) => `<tr><td>${E(k)}</td><td class="r">${man(a)}</td><td class="r">${expTot ? Math.round(a / expTot * 100) : 0}%</td><td class="${cls(k) ? 'okc' : 'muted'}">${cls(k) || '공제 안 됨'}</td></tr>`).join('')}</tbody></table>
+    <div class="box cream"><b>소비 정리</b><p>적힌 지출 ${man(expTot)} 중 ${man(noDed)}(${expTot ? Math.round(noDed / expTot * 100) : 0}%)은 어떤 칸에도 들어가지 않는 돈입니다. ${c.used > c.line ? '카드 문턱은 이미 넘었으니, 남은 달은 체크카드·현금영수증으로 결제 수단만 바꾸면 됩니다.' : `카드 문턱까지 ${man(c.line - c.used)}이 남아 카드 공제는 0원입니다. 공제를 위해 더 쓰지 말고, 줄인 소비를 연금·청약으로 옮기는 쪽이 돌려받는 돈이 큽니다.`}</p></div>` : `<div class="box cream"><b>소비 정리</b><p>${c.used > c.line ? '카드 문턱을 넘었습니다. 넘은 뒤의 결제는 체크카드·현금영수증으로 바꾸면 공제율이 두 배가 됩니다.' : `카드 문턱까지 ${man(c.line - c.used)}이 남아 카드 공제는 0원입니다. 공제를 위해 더 쓸 필요는 없습니다.`}</p></div>`}`);
+  // ── 8 처방 ──
+  P.push(phead('2부', '내년 처방전 — 변경 전 / 후', '같은 소득, 같은 생활비로 칸만 바꿨을 때 돌려받는 돈입니다') + (rx.length ? `
+    <table class="t"><thead><tr><th>칸</th><th>지금</th><th>바꾼 뒤</th><th>매달</th><th class="r">더 돌려받는 돈</th></tr></thead><tbody>${rx.map(([a, b, c_, d, e, x]) => `<tr><td><b>${a}</b></td><td>${b}</td><td class="hi">${c_}</td><td>${d}</td><td class="r"><b>+${won(e)}</b></td></tr><tr class="ex"><td colspan="5">${x}</td></tr>`).join('')}</tbody></table>
+    <div class="ba"><div class="bx now"><small>지금 그대로</small><b>${man(refund)}</b><span>돌려받을 돈(어림)</span></div><div class="arr">→</div>
+      <div class="bx after"><small>${planLabel.join('+')}</small><b>${man(refund + planGain)}</b><span>내년 같은 소득 기준</span></div></div>` :
+    `<div class="box cream"><p>${r.tax <= 0 ? '낼 세금이 이미 0원입니다. 공제를 더 늘려도 돌려받는 돈은 늘지 않으니, 세금 줄이는 상품보다 모으는 돈 자체를 늘리는 쪽이 낫습니다.' : '받을 수 있는 칸이 이미 채워져 있어 바꿀 칸이 없습니다.'}</p></div>`) + `
+    <div class="box blue"><b>이 표의 원리</b><p>돌려받는 돈은 쓰는 돈이 아니라 모으는 돈에서 나옵니다. 연금·청약에 넣은 돈은 그대로 ${name}님 돈으로 남고, 그 위에 세금이 돌아옵니다.</p></div>`);
+  // ── 9 월급 리모델링 ──
+  const nPens = plan.psav !== undefined ? (plan.psav + plan.irp) / 12 : mPens, nSub = plan.sub !== undefined ? plan.sub / 12 : mSub;
+  let need = Math.max(0, nPens - mPens) + Math.max(0, nSub - mSub);
+  const fromLeft = nm ? Math.min(need, Math.max(0, avgLeft || 0)) : 0; need -= fromLeft;
+  const fromSav = Math.min(need, mOtherSav); need -= fromSav;
+  const nLeft = (avgLeft || 0) - fromLeft, nOther = mOtherSav - fromSav, nCons = Math.max(0, aExp - mIns - mRent) - need;
+  const rm = nm ? [
+    ['소비', '생활비·카드 소비', Math.max(0, aExp - mIns - mRent), nCons],
+    ['고정', '보장성 보험', mIns, mIns], ['고정', '월세', mRent, mRent],
+    ['절세', '연금저축·IRP', mPens, nPens], ['절세', '주택청약', mSub, nSub],
+    ['저축', '그 외 저축·투자', mOtherSav, nOther], ['남음', '남는 돈', avgLeft || 0, nLeft],
+  ].filter(x => x[2] || x[3]) : [['절세', '연금저축·IRP', mPens, nPens], ['절세', '주택청약', mSub, nSub]];
+  P.push(phead('2부 계속', '월급 리모델링 — 변경 전 / 변경 후', '같은 월급으로 순서만 바꿉니다. 한 달 기준입니다') + `
+    <table class="t rm"><thead><tr><th>구분</th><th>항목</th><th class="r">변경 전</th><th class="r">변경 후</th><th class="r">차이</th></tr></thead><tbody>${rm.map(([a, b, x, y]) => `<tr${a === '절세' ? ' class="hl"' : ''}><td>${a}</td><td>${b}</td><td class="r">${man(x)}</td><td class="r"><b>${man(y)}</b></td><td class="r ${y - x < 0 ? 'neg' : ''}">${Math.round(y - x) ? (y - x > 0 ? '+' : '') + man(y - x) : '-'}</td></tr>`).join('')}
+    ${nm ? `<tr class="tt"><td colspan="2">합계 = 월 소득</td><td class="r">${man(aInc)}</td><td class="r">${man(aInc)}</td><td></td></tr>` : ''}</tbody></table>
+    ${nm ? '' : '<p class="note">가계부가 없어 절세 칸만 적었습니다. 가계부를 넣으면 소비·저축까지 함께 다시 짭니다.</p>'}
+    <div class="box blue"><b>이 표의 원리 — 저축의 자리만 옮깁니다</b><p>${nPens > mPens || nSub > mSub ? `연금·청약에 더 넣는 월 ${man(nPens - mPens + nSub - mSub)}은 ${fromLeft ? `남는 돈에서 ${man(fromLeft)}` : ''}${fromLeft && fromSav ? ', ' : ''}${fromSav ? `세금 혜택 없는 저축에서 ${man(fromSav)}` : ''}${need > 0 ? `${fromLeft || fromSav ? ', ' : ''}소비에서 ${man(need)}` : ''}을 옮겨 옵니다. 모으는 총액은 그대로이거나 늘고, 그 위에 1년에 ${man(planGain)}이 더 돌아옵니다.` : '바꿀 절세 칸이 없어 지금 흐름을 그대로 둡니다.'}${cPatch ? ' 체크카드 처방은 쓰는 돈은 그대로 두고 결제 수단만 바꾸는 것이라 표에는 차이가 없습니다.' : ''}</p></div>
+    <div class="box cream"><b>의지로 하지 마시고, 순서로 하십시오</b><p>월급이 들어오면 연금·청약이 먼저 빠져나가고 남은 돈을 쓰는 구조로 바꿉니다. 다음 쪽의 통장 쪼개기가 그 방법입니다.</p></div>`);
+  // ── 10 통장 쪼개기 ──
+  const efund = nm ? aExp * 3 : 0;
+  P.push(phead('2부 계속', '통장 쪼개기 — 흐름을 시스템으로', '자동이체 날짜만 정해 두면 연말정산은 12월에 저절로 채워집니다') + `
+    <div class="acc"><div><i>①</i><b>월급 통장</b><p>보험료·월세·관리비 자동이체 전용. 월세는 반드시 집주인 계좌로 이체(공제 증빙).</p><em>월 ${man(mIns + mRent)}${nm ? '' : '(입력 기준)'}</em></div>
+    <div><i>②</i><b>절세 통장</b><p>월급 다음 날 가장 먼저 빠져나가게. 연금저축·IRP·청약이 여기서 나갑니다.</p><em>월 ${man(nPens + nSub)}</em></div>
+    <div><i>③</i><b>소비 통장</b><p>한 달 쓸 돈만 넣고 체크카드 연결. 카드 문턱(월 ${man(c.line / 12)}) 넘는 결제는 체크로.</p><em>${nm ? `월 ${man(nCons)}` : '한 달 쓸 돈만'}</em></div>
+    <div><i>④</i><b>13월의 월급 통장</b><p>비상금(CMA). 환급금은 쓰지 말고 여기로 먼저. 목표는 월 지출 3개월치.</p><em>${efund ? `목표 ${man(efund)}` : '목표 월 지출 3개월치'}</em></div></div>
+    <h2>13월의 월급, 이렇게 씁니다</h2>
+    <table class="t"><thead><tr><th style="width:42px">순서</th><th>어디로</th><th>왜</th></tr></thead><tbody>
+      <tr><td class="c">1</td><td>④ 비상금이 3개월치보다 적으면 먼저 채우기</td><td>급할 때 연금을 깨지 않게 하는 안전판입니다. 연금을 55세 전에 깨면 돌려받은 세금을 다시 냅니다.</td></tr>
+      <tr><td class="c">2</td><td>연금저축·IRP에 넣어 내년 한도 앞당겨 채우기</td><td>환급금을 넣으면 내년에 또 ${(r.rate * 100).toFixed(1)}%가 돌아옵니다. 돈이 돈을 돌려받는 구조입니다.</td></tr>
+      <tr><td class="c">3</td><td>ISA에 넣어 집 시드로</td><td>수익 200만 원(서민형 400만 원)까지 세금이 없습니다. 3년 뒤 연금으로 옮기면 공제가 또 붙습니다.</td></tr>
+    </tbody></table>
+    <div class="box blue"><b>${refund > 0 ? `올해 환급금 ${man(refund)}(어림)이라면` : '환급금이 없다면'}</b><p>${refund > 0 ? `${efund && efund > 0 ? '비상금이 부족하면 먼저 채우고, 아니면 ' : ''}전부 연금 계좌에 넣었을 때 내년에 약 ${man(Math.min(refund, 9e6) * r.rate)}이 다시 돌아옵니다.` : '매달 절세 통장 금액부터 맞추면 내년에는 받는 쪽으로 바뀝니다.'}</p></div>`);
+  // ── 11 가계부 → 공제 ──
+  const mrows = ms.map(x => x.exp > 0 ? `<tr><td>${+x.m.slice(5)}월</td><td class="r">${man0(x.inc)}</td><td class="r">${man0(x.exp)}</td><td class="r">${man0(x.sav)}</td><td class="r ${x.inc - x.exp - x.sav < 0 ? 'neg' : ''}">${man0(x.inc - x.exp - x.sav)}</td></tr>` : `<tr><td>${+x.m.slice(5)}월</td><td class="r">${man0(x.inc)}</td><td class="r" style="color:#aaa">미입력</td><td class="r">${man0(x.sav)}</td><td class="r" style="color:#aaa">-</td></tr>`).join('');
+  const lab = k => { if (!L || !L.from) return '직접 입력'; const fr = L.from[k]; if (fr === 'form' && L.form && L.form.labels[k]) return [...L.form.labels[k]].map(x => `"${E(x)}"`).join(', ') + ' 칸'; if (fr === 'bank') return '뱅크샐러드 거래'; return '직접 입력·간소화'; };
+  const cardSrc = L && L.cardFrom === 'form' ? '생활비·식비·통신·교통 같은 소비 칸(결제수단이 없어 신용카드로 가정)' : L && L.cardFrom === 'bank' ? '뱅크샐러드 카드 결제' : '직접 입력·간소화';
+  const tie = [['카드로 본 소비', c.used, cardSrc], ['보장성 보험료', vals.ins, lab('ins')], ['월세', vals.rent, lab('rent')], ['연금저축·IRP', pens, lab(vals.psav ? 'psav' : 'irp')], ['주택청약', vals.sub, lab('sub')], ['의료비', vals.med, lab('med')], ['교육비', vals.edu, lab('edu')], ['기부금', vals.don + vals.home, lab('don')]].filter(x => x[1] > 0);
+  const note = !nm ? '' : (negM.length ? `${negM.join('·')}월은 남은 돈이 마이너스였습니다.${tight && p900 && pens < 3e6 ? ' 처방 금액을 월 25만 원부터 잡은 이유입니다.' : ''}` : `지출을 적은 달 평균으로 매달 ${man(Math.max(0, avgLeft || 0))}이 남고, 저축·투자로 ${man(avgSav)}가 갑니다.${p900 && !tight ? ' 연금 월 75만 원은 저축 안에서 옮기는 것으로 충분합니다.' : ''}`) + (noExp.length ? ` ${noExp.join('·')}월 지출은 아직 적히지 않았습니다.` : '');
+  P.push(phead('3부', '가계부에서 세금으로 — 어느 칸이 공제가 됐나', nm ? `가계부 ${span} 기록을 연말정산 칸으로 옮겼습니다` : '입력하신 금액을 연말정산 칸으로 옮겼습니다') +
+    (nm ? `<h2>월별 흐름</h2><table class="t"><thead><tr><th>달</th><th class="r">소득</th><th class="r">지출</th><th class="r">저축·투자</th><th class="r">남은 돈</th></tr></thead><tbody>${mrows}</tbody></table>${note ? `<div class="box cream"><p>${note}</p></div>` : ''}` : '') +
+    `<h2>공제로 옮긴 칸</h2><table class="t"><thead><tr><th>공제 항목</th><th class="r">금액</th><th>어디서</th></tr></thead><tbody>${tie.map(([a, b, c_]) => `<tr><td>${a}</td><td class="r">${won(b)}</td><td>${c_}</td></tr>`).join('') || '<tr><td colspan="3">옮긴 칸이 없습니다</td></tr>'}</tbody></table>`);
+  // ── 12 저축 명세서 + ISA ──
+  const savCls = l => { if (/퇴직연금|IRP/i.test(l)) return ['IRP', '세액공제', 'ok']; if (/연금/.test(l) && /보험/.test(l)) return ['연금보험', '비과세(10년 유지)', 'ok']; if (/연금/.test(l)) return ['연금저축', '세액공제', 'ok']; if (/청약/.test(l)) return ['주택청약', subOk ? '소득공제' : '공제 없음', subOk ? 'ok' : '']; if (/ISA/i.test(l)) return ['ISA', '비과세 200만 원', 'ok']; if (/보험/.test(l)) return ['저축성 보험', '10년 유지 시 비과세', '']; if (/적금|예금|저축|파킹|CMA/i.test(l)) return ['예적금', '이자에 15.4%', '']; if (/주식|ETF|펀드|투자|증권|코인|달러|채권|금/i.test(l)) return ['일반 투자', '수익에 세금(ISA면 비과세)', '']; if (/보험/.test(l)) return ['저축성 보험', '10년 유지 시 비과세', '']; return ['확인 필요', '-', '']; };
+  const savList = CAT ? Object.entries(CAT.sav || {}).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]) : [];
+  const savTot = savList.reduce((a, x) => a + x[1], 0), savOk = savList.filter(x => savCls(x[0])[2]).reduce((a, x) => a + x[1], 0);
+  P.push(phead('자산', `${name}님의 저축 명세서 — 세금 혜택 받는 자리에 있나`, savList.length ? `가계부 저축·투자 칸 ${L.span || ''}` : '가계부 저축·투자 칸') +
+    (savList.length ? `<table class="t"><thead><tr><th>저축 이름</th><th class="r">한 달 평균</th><th>계좌 성격</th><th>세금</th></tr></thead><tbody>${savList.slice(0, 8).map(([k, a]) => { const s = savCls(k); return `<tr><td>${E(k)}</td><td class="r">${man(a / mC)}</td><td>${s[0]}</td><td class="${s[2] ? 'okc' : 'muted'}">${s[2] ? '✓ ' : ''}${s[1]}</td></tr>`; }).join('')}</tbody></table>
+    <div class="box cream"><b>저축 명세서 요약</b><p>모으는 돈 월 ${man(savTot / mC)} 중 세금 혜택이 붙는 자리는 월 ${man(savOk / mC)}(${savTot ? Math.round(savOk / savTot * 100) : 0}%)입니다.${savTot - savOk > 0 ? ` 나머지 월 ${man((savTot - savOk) / mC)}은 같은 상품을 ISA 안에서 사거나 연금 계좌로 옮기면 세금이 달라집니다.` : ''}</p></div>` : `<div class="box cream"><p>가계부에 저축·투자 칸이 없어 계좌별로 나누지 못했습니다. 지금 넣고 있는 적금·투자가 아래 ISA·연금 계좌 안에 있는지 확인해 보십시오.</p></div>`) + `
+    <h2>집 시드를 담을 계좌 — ISA</h2>
+    <table class="t isa"><tbody>
+      <tr><td>무엇</td><td>예금·펀드·ETF·주식을 한 계좌 안에서 굴리는 절세 통장. ETF를 직접 사려면 증권사 중개형으로 만듭니다.</td></tr>
+      <tr><td>한도·기간</td><td>연 2,000만 원·총 1억 원(못 채운 한도는 다음 해로 넘어감), 3년 유지</td></tr>
+      <tr><td>혜택 ①</td><td>수익 200만 원까지 비과세(서민형·총급여 5,000만 원 이하는 400만 원), 넘는 부분도 9.9% — 일반 계좌 15.4%의 3분의 2</td></tr>
+      <tr><td>혜택 ②</td><td>여러 상품의 이익과 손실을 합쳐서 남은 이익에만 세금</td></tr>
+      <tr><td class="hi">연말정산 연결</td><td class="hi">만기 돈을 연금저축·IRP로 옮기면 옮긴 돈의 10%(최대 300만 원)를 연금 한도와 별도로 더 세액공제</td></tr>
+    </tbody></table>
+    <p class="note">${g <= 5e7 ? `${name}님은 총급여 5,000만 원 이하라 서민형(비과세 400만 원) 대상입니다.` : '총급여 5,000만 원을 넘으면 일반형(비과세 200만 원)입니다.'} 같은 ETF라도 어느 계좌에서 사느냐에 따라 세금이 달라집니다.</p>`);
+  // ── 13 연금 어디에 담나 ──
+  const tgtY = plan.psav !== undefined ? plan.psav + plan.irp : pens || Math.max(3e6, Math.round((nm ? aInc : g / 12) * .1 / 1e4) * 1e4 * 12);
+  const cap = tax + (r.cr.pension || 0);
+  const crA = Math.min(Math.min(tgtY, 9e6) * r.rate, cap), crB = Math.min(Math.min(tgtY / 2, 9e6) * r.rate, cap);
+  P.push(phead('4부', '연금, 어디에 담나 — IRP · 연금저축 · 연금보험', '같은 돈을 넣어도 어느 계좌에 담느냐에 따라 지금 받는 혜택과 나중에 받는 혜택이 다릅니다') + `
+    <div class="c3"><div><b>IRP</b><small>세액공제 · 연금저축과 합쳐 900만 원</small><p>주식형은 70%까지만. 퇴직금을 받는 계좌로도 씁니다. 연금저축 600만 원을 채운 뒤 나머지 300만 원 자리.</p></div>
+    <div><b>연금저축</b><small>세액공제 · 연 600만 원</small><p>가장 단순한 절세 계좌. 지금 세금을 돌려받고, 받을 때 연금소득세를 냅니다(과세이연).</p></div>
+    <div><b>연금보험</b><small>비과세 · 월 150만 원까지</small><p>지금 공제는 없지만, 5년 이상 내고 10년 유지하면 받을 때 세금이 없습니다. 평생 받기 가능.</p></div></div>
+    <table class="t"><thead><tr><th>항목</th><th>IRP</th><th>연금저축</th><th>연금보험</th></tr></thead><tbody>
+      <tr><td>지금 혜택</td><td>세액공제</td><td>세액공제</td><td>없음</td></tr>
+      <tr><td>받을 때 세금</td><td>3.3~5.5%</td><td>3.3~5.5%</td><td>0%(비과세)</td></tr>
+      <tr><td>연 1,500만 원 넘게 받으면</td><td>16.5% 분리 또는 종합과세</td><td>16.5% 분리 또는 종합과세</td><td>0%</td></tr>
+      <tr><td>55세 전에 꺼내면</td><td>16.5% 기타소득세</td><td>16.5% 기타소득세</td><td>10년 전 해지 시 이자소득세</td></tr>
+    </tbody></table>
+    <h2>${name}님 숫자로 — 연 ${man(tgtY)}(월 ${man(tgtY / 12)})을 넣는다면</h2>
+    <table class="t"><thead><tr><th>담는 방법</th><th class="r">매년 돌려받는 돈</th><th>받을 때</th></tr></thead><tbody>
+      <tr><td>전부 연금저축·IRP</td><td class="r"><b>${man(crA)}</b></td><td>전부 연금소득세 대상</td></tr>
+      <tr><td>반은 연금저축, 반은 연금보험</td><td class="r"><b>${man(crB)}</b></td><td>반은 비과세로 받음</td></tr>
+    </tbody></table>
+    <div class="box cream"><b>연금저축은 세금을 없애 주는 게 아니라 미룹니다</b><p>지금 돌려받은 만큼 나중에 연금소득세로 냅니다. 받는 돈이 연 1,500만 원을 넘으면 세금이 더 붙습니다. 그래서 지금 혜택(세액공제)과 나중 혜택(비과세)을 나눠 담는 방법이 있습니다. 어느 쪽 비중을 크게 할지는 나이·소득·다른 연금에 따라 다르니 상담에서 함께 정합니다.</p></div>`);
+  // ── 14 연금 시뮬레이터 ──
+  const yC = Math.min(Math.min(tgtY, 9e6) * r.rate, cap);
+  const sim = (rt, re) => { let b = 0; const out = {}; for (let y = 1; y <= 30; y++) { if (y <= 10) b = b * (1 + rt) + tgtY + (re ? yC : 0); else b = b * (1 + rt); out[y] = b; } return out; };
+  const s5 = sim(.05, false), s10 = sim(.10, false), s10r = sim(.10, true);
+  const yrs = [1, 3, 5, 10, 15, 20, 25, 30];
+  const late = (() => { let b = 0; for (let y = 1; y <= 30; y++) { if (y > 5 && y <= 15) b = b * 1.1 + tgtY; else b = b * 1.1; } return b; })();
+  P.push(phead('4부 계속', '10년만 넣고 멈추면 — 연금 시뮬레이터', `연 ${man(tgtY)}(월 ${man(tgtY / 12)})을 10년만 넣고, 그 뒤로는 그대로 둘 때`) + `
+    <table class="t"><thead><tr><th>시점</th><th class="r">넣은 원금</th><th class="r">돌려받은 세금 누적</th><th class="r">연 5%</th><th class="r">연 10%</th><th class="r">연 10%+환급금도 넣기</th></tr></thead><tbody>${yrs.map(y => `<tr${y === 10 ? ' class="hl"' : ''}><td>${y}년 뒤${y === 10 ? ' (납입 끝)' : ''}</td><td class="r">${man(tgtY * Math.min(y, 10))}</td><td class="r">${man(yC * Math.min(y, 10))}</td><td class="r">${man(s5[y])}</td><td class="r">${man(s10[y])}</td><td class="r"><b>${man(s10r[y])}</b></td></tr>`).join('')}</tbody></table>
+    <div class="ba"><div class="bx after"><small>지금 시작</small><b>${man(s10[30])}</b><span>30년 뒤 · 연 10%</span></div><div class="arr">vs</div>
+      <div class="bx now"><small>5년 뒤 시작</small><b>${man(late)}</b><span>같은 돈 · 같은 10년 납입</span></div></div>
+    <div class="box cream"><b>미루는 5년의 가격 ${man(s10[30] - late)}</b><p>같은 돈을 넣는데 5년 늦게 시작하면 30년 뒤 이만큼이 사라집니다. 그 5년 동안 못 받은 세금 ${man(yC * 5)}도 함께 사라집니다. "돈 좀 모이면 시작할게요"가 가장 비싼 선택입니다.</p></div>
+    <p class="note">연 10%는 S&P500 100년 연평균, 연 5%는 보수적으로 잡은 계산용 기준이며 약속된 수익률이 아닙니다. 돌려받는 세금은 올해 세율(${(r.rate * 100).toFixed(1)}%)과 연 900만 원 한도 기준입니다. 연금보험에 담은 몫은 세금 환급이 없습니다.</p>`);
+  // ── 15 1년 달력 ──
+  P.push(phead('5부', '연말정산 1년 달력 — 언제 무엇을', `${Y1}년 1월부터 12월까지, 이 날짜만 챙기면 됩니다`) + `
+    <table class="t cal"><thead><tr><th style="width:86px">언제</th><th>할 일</th><th>왜</th></tr></thead><tbody>
+      <tr class="hl"><td>${Y1}년 1월</td><td>1/15쯤 홈택스 간소화 자료 열림 → 회사에 제출. 간소화에 없는 것(월세·안경·종교 기부금) 따로 제출</td><td>${CONFIG.year}년 귀속 연말정산</td></tr>
+      <tr><td>1월 중</td><td>연금저축·IRP·청약 자동이체 시작(급여일 다음 날)</td><td>1월에 시작해야 12달을 채웁니다</td></tr>
+      <tr><td>2~3월</td><td>환급금이 월급에 같이 들어옴 → ④ 13월의 월급 통장으로</td><td>회사마다 2월 또는 3월</td></tr>
+      <tr><td>5월</td><td>1월에 빠뜨린 공제는 종합소득세 신고로 추가</td><td>회사에 다시 안 내도 됩니다</td></tr>
+      <tr><td>7월</td><td>카드 사용액 점검: 총급여 25%(${man(c.line)})의 절반을 넘었나</td><td>넘었으면 하반기는 체크카드</td></tr>
+      <tr><td>10월</td><td>연금 납입액 점검: 남은 한도 확인</td><td>12월에 몰아 넣으면 생활비가 흔들립니다</td></tr>
+      <tr><td>11월</td><td>홈택스 "연말정산 미리보기"로 결과 미리 보기</td><td>12월에 바꿀 수 있는 마지막 기회</td></tr>
+      <tr class="hl"><td>12월 31일</td><td>연금저축·IRP 추가 납입, 고향사랑기부금 10만 원</td><td>12/31까지 낸 돈만 올해 칸에 들어갑니다</td></tr>
+    </tbody></table>
+    <div class="box blue"><b>지난 5년 놓친 공제도 돌려받을 수 있습니다</b><p>예전 연말정산에서 월세·부양가족·의료비를 빠뜨렸다면 홈택스 경정청구로 5년 안의 것은 다시 돌려받을 수 있습니다. 서류만 있으면 회사를 거치지 않아도 됩니다.</p></div>`);
+  // ── 16 종합 평가 ──
+  P.push(phead('종합', '종합 평가 요약', '위험 → 주의 → 양호 → 참고 순서입니다. 위에서부터 하나씩 잡으면 됩니다') + `
+    <table class="t"><thead><tr><th>칸</th><th>현재</th><th>기준</th><th style="width:76px">평가</th></tr></thead><tbody>${sig.map(s => `<tr><td>${s[0]}</td><td>${s[2]}</td><td>${s[1]}</td><td class="c">${badge(s[3])}</td></tr>`).join('')}
+      ${nm ? `<tr><td>저축 중 절세 자리</td><td>${savTot ? Math.round(savOk / savTot * 100) + '%' : '-'}</td><td>모으는 돈은 연금·청약·ISA 먼저</td><td class="c">${badge(!savTot ? '참고' : savOk / savTot >= .5 ? '양호' : savOk ? '주의' : '위험')}</td></tr>` : ''}</tbody></table>
+    <div class="concl"><div><b>잘 되어 있는 곳</b>${good.join(' · ') || '-'}</div><div><b>손볼 곳</b>${warn.join(' · ') || '-'}</div><div><b>비어 있는 곳</b>${bad.join(' · ') || '-'}</div></div>
+    <div class="ba"><div class="bx now"><small>올해</small><b>${man(refund)}</b><span>${refund >= 0 ? '돌려받을 돈(어림)' : '더 낼 돈(마이너스)'}</span></div><div class="arr">→</div>
+      <div class="bx after"><small>처방대로 하면 내년</small><b>${man(refund + planGain)}</b><span>같은 소득 기준</span></div></div>`);
+  // ── 17 총평 ──
+  const steps = [];
+  if (rx.some(x => /연금/.test(x[0]))) steps.push(['연금 계좌부터', `세금이 가장 확실하게 돌아오는 칸입니다. ${tight && pens < 3e6 ? '월 25만 원으로 시작해 남는 돈이 생기면 75만 원까지 올립니다.' : '월 75만 원(연금저축 50+IRP 25)이면 한도가 찹니다.'} 1년에 ${man(g900)}까지 더 돌아옵니다.`]);
+  if (rx.some(x => x[0] === '주택청약')) steps.push(['청약 월 25만 원', `무주택 세대주라 받을 수 있는 공제입니다. 집 시드와 세금 혜택을 같이 챙깁니다(${man(gsub)}).`]);
+  if (rx.some(x => /체크카드/.test(x[0]))) steps.push(['문턱 넘은 뒤엔 체크카드', `더 쓰는 게 아니라 결제 수단만 바꾸는 것입니다(${man(gchk)}).`]);
+  if (savTot && savTot - savOk > 0) steps.push(['혜택 없는 저축은 ISA로', `세금 혜택 없는 자리에 월 ${man((savTot - savOk) / mC)}이 있습니다. 같은 상품을 ISA 안에서 사면 수익 세금이 줄고, 3년 뒤 연금으로 옮기면 공제가 또 붙습니다.`]);
+  if (vals.home < 1e5 && r.tax > 0) steps.push(['고향사랑기부금 10만 원', '10만 원이 그대로 돌아오고 답례품이 붙습니다. 12월 31일까지.']);
+  const todo = [];
+  if (rx.some(x => /연금/.test(x[0]))) todo.push(tight && pens < 3e6 ? '연금저축 계좌 열고 월 25만 원 자동이체(급여일 다음 날)' : '연금저축 월 50만 원+IRP 월 25만 원 자동이체(급여일 다음 날)');
+  if (rx.some(x => x[0] === '주택청약')) todo.push('주택청약 월 25만 원으로 올리기(무주택 세대주 확인 먼저)');
+  if (rx.some(x => /체크카드/.test(x[0]))) todo.push(`카드 사용액이 총급여 25%(${man(c.line)})를 넘는 달부터 체크카드로 바꾸기`);
+  if (form.homeless && vals.rent > 0) todo.push('1월 연말정산 때 월세 계약서·이체 내역 회사에 내기(관리비는 빼고)');
+  if (vals.med < g * .03) todo.push('안경·렌즈 영수증 모아 의료비 칸 확인');
+  if (noExp.length) todo.push(`${noExp.join('·')}월 가계부 지출 칸 채우기(다음 점검 때 1년 치로 다시 계산)`);
+  P.push(phead('총평', `총평 — ${name}님께`, '이제 잡아야 할 것, 순서대로') + `
+    <div class="box blue"><b>먼저, 잘하고 계신 것부터</b><p>${good.length ? `${good.join(' · ')} 칸은 이미 기준을 채우고 있습니다.` : '가계부를 1년 단위로 적어 오신 것 자체가 시작입니다.'}${refund > 0 ? ` 올해 ${man(refund)}을 돌려받는 쪽이라는 것도 출발점으로 충분합니다.` : ''}</p></div>
+    ${steps.length ? `<div class="steps">${steps.slice(0, 5).map(([a, b], i) => `<div><b>${i + 1}. ${a}</b><p>${b}</p></div>`).join('')}</div>` : ''}
+    <h2>이번 달(1월)에 하실 일</h2><div class="todo">${(todo.length ? todo.slice(0, 4) : ['지금처럼 유지하기']).map((t, i) => `<p><b>${i + 1}.</b> ${t}</p>`).join('')}</div>
+    <h2>간소화에 잘 빠지는 것 — 해당되면 회사에 따로 내세요</h2>
+    <div class="miss">${['안경·콘택트렌즈(1명 50만 원)', '월세(계약서·이체 내역)', '종교단체 기부금', '중도 입사 전 회사 소득', '부모님 인적공제(60세 이상)', '교복·체육복(1명 50만 원)'].map(m => `<span>${m}</span>`).join('')}</div>`);
+  // ── 18 마지막으로 ──
+  P.push(phead('마지막으로', `${name}님께`, '') + `
+    <div class="last-t"><p>${name}님, 이 보고서의 숫자는 ${name}님이 ${nm ? `${nm}개월 동안` : '1년 동안'} 실제로 살아온 기록에서 나왔습니다. 잘한 달도 있고 흔들린 달도 있습니다. 그 전부를 세금의 눈으로 펼쳐 놓고 본 사람은 생각보다 많지 않습니다.</p>
+    <p>연말정산은 결국 두 가지 질문으로 돌아옵니다. 집을 만들 돈이 혜택 받는 자리에 있는가, 노후 소득을 만들 돈이 혜택 받는 자리에 있는가. ${planGain > 0 ? `자리만 옮겨도 내년에 ${man(planGain)}이 더 돌아옵니다.` : '지금 자리를 지키면서 모으는 금액을 늘리는 것이 다음 단계입니다.'}</p>
+    <p>한 번에 다 바꾸지 않아도 됩니다. 위에 적은 것 중 하나만 이번 달에 하십시오. 내년 이맘때 오늘 숫자 옆에 새 숫자를 놓고, 무엇이 달라졌는지 같이 보겠습니다.</p></div>
+    <p class="foot">총급여는 입력하신 금액입니다.${paidKnown ? '' : ' 회사가 뗀 세금은 공제 없이 계산한 세금의 95%로 어림했습니다.'}${L && L.form && L.form.mCount < 12 ? ' 카드 소비는 적힌 달을 1년 치로 늘려 계산했습니다.' : ''}${r.itemized ? '' : ' 항목별 공제보다 표준세액공제(13만 원)가 유리해 그쪽으로 계산했습니다.'} 부양가족·소득 요건·세부 한도는 반영하지 못한 부분이 있습니다. 실제 금액은 1월 회사 연말정산 결과로 정해집니다. · ${E(CONFIG.team)}</p>`);
+  const total = P.length;
+  return P.map((x, i) => `<section class="pg">${x}${i ? `<div class="pn">${i + 1} / ${total}</div>` : ''}</section>`).join('');
+}
 function renderReport() {
-  const r = calc(vals, form), g = form.gross;
-  const paidKnown = form.paid !== null, paid = paidKnown ? form.paid : guessPaid(form);
-  const diff = Math.round((paid - r.tax) * 1.1); // 지방소득세 10% 포함
-  const today = new Date().toLocaleDateString('ko-KR');
-  const crRows = [
-    ['근로소득세액공제', r.cr.wage, '모든 직장인 기본'], ['자녀세액공제', r.cr.kids, `8세 이상 ${form.kids8}명`], ['결혼세액공제', r.cr.marry, '2024~2026년 혼인신고'],
-    ['연금저축·IRP', r.cr.pension, `${man(vals.psav + vals.irp)} × ${(r.rate * 100).toFixed(1)}%`], ['보장성 보험료', r.cr.ins, man(vals.ins)], ['의료비', r.cr.med, `${man(vals.med)} (문턱 ${man(g * .03)})`],
-    ['교육비', r.cr.edu, man(vals.edu)], ['기부금', r.cr.don, man(vals.don + vals.home)], ['월세', r.cr.rent, man(vals.rent)], ['표준세액공제', r.cr.std, '항목별 공제보다 유리해 선택'],
-  ].filter(x => x[1] > 0);
-  const dedRows = [
-    ['근로소득공제', r.wd, '총급여에서 자동'], ['인적공제', r.person, `${form.people}명 × 150만 원`], ['4대보험', r.pension + (r.itemized ? r.health : 0), r.itemized ? '국민연금·건강·고용' : '국민연금'],
-    ['카드 사용액', r.card.ded, `사용 ${man(r.card.used)} / 문턱 ${man(r.card.line)}`], ['주택 관련', r.itemized ? r.houseD : 0, '청약·전세대출·주담대 이자'],
-  ].filter(x => x[1] > 0);
-  const maxCr = Math.max(1, ...crRows.map(x => x[1]));
-  const rx = prescriptions(r);
-  const missing = ['안경·콘택트렌즈(1명 50만 원)', '교복·체육복(1명 50만 원)', '취학 전 자녀 학원비', '종교단체 기부금', '월세(계약서·이체 내역)', '초2 이하 예체능 학원비', '중도 입사 전 회사 소득', '부모님 인적공제(60세 이상)'];
-  $('#rp').innerHTML = `
-  <div class="top"><div><div class="k">YEAR-END TAX CHECK · ${CONFIG.year}년 귀속</div><h2>13월의 월급 미리보기</h2></div><div class="who"><b>${E(form.name)} 님</b>총급여 ${man(g)} · ${today}</div></div>
-  <div class="hero">
-    <div class="big ${diff < 0 ? 'pay' : ''}"><small>${diff >= 0 ? '돌려받을 돈(어림)' : '더 낼 돈(어림)'}</small><b>${won(Math.abs(diff))}</b><span>${paidKnown ? '회사가 뗀 소득세 ' + won(paid) + ' 기준' : '회사가 뗀 세금을 몰라 월급으로 어림했습니다. 12월 급여명세서 숫자를 넣으면 정확해집니다.'} · 지방소득세 포함</span></div>
-    <div class="mini">
-      <div class="ln"><span>올해 낼 세금(결정세액)</span><b>${won(r.tax + r.local)}</b></div>
-      <div class="ln"><span>공제 전 세금(산출세액)</span><b>${won(r.t0)}</b></div>
-      <div class="ln"><span>세액공제로 줄인 세금</span><b>${won(Math.min(r.crSum, r.t0))}</b></div>
-      <div class="ln"><span>실제 세율(총급여 대비)</span><b>${g ? ((r.tax + r.local) / g * 100).toFixed(1) : 0}%</b></div>
-    </div>
-  </div>
-  <h3><i>1</i>공제 성적표 — 어디서 세금을 줄였나</h3>
-  <table><thead><tr><th style="width:30%">세액공제(세금에서 바로 뺌)</th><th>계산</th><th class="r" style="width:22%">줄인 세금</th></tr></thead><tbody>
-  ${crRows.map(x => `<tr><td><b>${x[0]}</b><div class="bar"><i style="width:${Math.round(x[1] / maxCr * 100)}%"></i></div></td><td>${E(x[2])}</td><td class="r"><b>${won(x[1])}</b></td></tr>`).join('') || '<tr><td colspan="3">해당 없음</td></tr>'}
-  </tbody></table>
-  <table style="margin-top:8px"><thead><tr><th style="width:30%">소득공제(세금 매기는 돈을 줄임)</th><th>계산</th><th class="r" style="width:22%">줄인 금액</th></tr></thead><tbody>
-  ${dedRows.map(x => `<tr><td><b>${x[0]}</b></td><td>${E(x[2])}</td><td class="r">${won(x[1])}</td></tr>`).join('')}
-  </tbody></table>
-  <h3><i>2</i>내년 처방전 — 바꾸면 얼마 더 돌려받나</h3>
-  <div class="rx">${rx.map(x => `<div><b>${E(x.t)}</b>${x.g > 0 ? `<em>+${won(x.g)}</em>` : ''}<p>${E(x.p)}</p></div>`).join('')}</div>
-  <h3><i>3</i>간소화에 잘 빠지는 것 — 해당되면 회사에 따로 내세요</h3>
-  <div class="miss">${missing.map(m => `<span>${m}</span>`).join('')}</div>
-  <div class="foot"><span>가계부·입력하신 숫자로 낸 <b>어림 계산</b>입니다. 실제 금액은 회사 연말정산 결과로 정해집니다. 부양가족 중복·소득 요건·세부 한도는 반영하지 못한 부분이 있습니다.${r.itemized ? '' : ' 항목별 공제보다 표준세액공제(13만 원)가 유리해 그쪽으로 계산했습니다.'}</span><span style="white-space:nowrap"><b>${E(CONFIG.team)}</b>${CONFIG.contact ? '<br>' + E(CONFIG.contact) : ''}</span></div>`;
+  $('#rp').innerHTML = buildReport();
   lastReport = { name: form.name };
   fitReport();
 }
@@ -791,10 +1137,14 @@ function fitReport() { const sc = $('.rp-scroll'); sc.style.zoom = 1; const w = 
 addEventListener('resize', () => { if (!$('#reportWrap').hidden) fitReport(); });
 
 /* ── PDF 만들기·보내기 ── */
-function pdfName() { return `13월의월급_미리보기_${(lastReport && lastReport.name || '고객').replace(/[\\/:*?"<>|\s]/g, '')}.pdf`; }
+function pdfName() { return `연말정산진단보고서_${(lastReport && lastReport.name || '고객').replace(/[\\/:*?"<>|\s]/g, '')}.pdf`; }
 async function makePdfBlob() {
   if (!window.html2pdf) throw Error('PDF 만드는 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
-  return html2pdf().set({ margin: 0, filename: pdfName(), image: { type: 'jpeg', quality: 0.95 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', windowWidth: 900 }, jsPDF: { unit: 'px', format: [794, 1123], hotfixes: ['px_scaling'] }, pagebreak: { mode: ['css', 'legacy'] } }).from($('#rp')).outputPdf('blob');
+  const pages = [...document.querySelectorAll('#rp .pg')];
+  const opt = { margin: 0, filename: pdfName(), image: { type: 'jpeg', quality: 0.95 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', windowWidth: 794, scrollX: 0, scrollY: 0 }, jsPDF: { unit: 'px', format: [794, 1123], hotfixes: ['px_scaling'] } };
+  let w = html2pdf().set(opt).from(pages[0]).toPdf();
+  for (const p of pages.slice(1)) w = w.get('pdf').then(pdf => { pdf.addPage(); }).from(p).toContainer().toCanvas().toPdf();
+  return w.outputPdf('blob');
 }
 async function busy(btn, fn) { const t = btn.textContent; btn.disabled = true; btn.textContent = '만드는 중…'; try { await fn(); } catch (e) { alert(e.message || 'PDF를 만들지 못했습니다.'); } finally { btn.disabled = false; btn.textContent = t; } }
 $('#pdfBtn').onclick = () => busy($('#pdfBtn'), async () => {
