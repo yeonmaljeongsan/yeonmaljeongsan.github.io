@@ -1258,10 +1258,15 @@ function pdfName() { return `연말정산진단보고서_${(lastReport && lastRe
 async function makePdfBlob() {
   if (!window.html2pdf) throw Error('PDF 만드는 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
   const pages = [...document.querySelectorAll('#rp .pg')];
-  const opt = { margin: 0, filename: pdfName(), image: { type: 'jpeg', quality: 0.95 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', windowWidth: 794, scrollX: 0, scrollY: 0 }, jsPDF: { unit: 'px', format: [794, 1123], hotfixes: ['px_scaling'] } };
-  let w = html2pdf().set(opt).from(pages[0]).toPdf();
-  for (const p of pages.slice(1)) w = w.get('pdf').then(pdf => { pdf.addPage(); }).from(p).toContainer().toCanvas().toPdf();
-  return w.outputPdf('blob');
+  // html2pdf는 보고서를 실제 화면 가운데에 놓고 찍는다 → 찍는 화면 폭도 실제 폭과 같아야 넓은 모니터에서 옆으로 안 밀린다
+  const opt = { margin: 0, filename: pdfName(), image: { type: 'jpeg', quality: 0.95 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', windowWidth: Math.max(794, document.documentElement.clientWidth), scrollX: 0, scrollY: 0 }, jsPDF: { unit: 'px', format: [794, 1123], hotfixes: ['px_scaling'] } };
+  // 컴퓨터 화면에서는 보고서를 줄여(zoom) 보여 주는데, 줄인 채로 찍으면 PDF가 옆으로 밀려 잘린다 → 찍는 동안만 원래 크기로
+  const sc = $('.rp-scroll'); sc.style.zoom = 1;
+  try {
+    let w = html2pdf().set(opt).from(pages[0]).toPdf();
+    for (const p of pages.slice(1)) w = w.get('pdf').then(pdf => { pdf.addPage(); }).from(p).toContainer().toCanvas().toPdf();
+    return await w.outputPdf('blob');
+  } finally { fitReport(); }
 }
 async function busy(btn, fn) { const t = btn.textContent; btn.disabled = true; btn.textContent = '만드는 중…'; try { await fn(); } catch (e) { alert(e.message || 'PDF를 만들지 못했습니다.'); } finally { btn.disabled = false; btn.textContent = t; } }
 $('#pdfBtn').onclick = () => busy($('#pdfBtn'), async () => {
